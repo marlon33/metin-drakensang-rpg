@@ -1,3 +1,4 @@
+import { translate } from '../i18n/index.js';
 export const MAP_BOUNDS = {
   minX: -36,
   maxX: 185,
@@ -9,7 +10,7 @@ export const MAP_BOUNDS = {
 export const DUNGEONS = {
   dungeon_1: {
     id: 'dungeon_1',
-    name: 'Ölüler Mahzeni',
+    name: translate('Ölüler Mahzeni'),
     reqLevel: 10,
     bounds: { minX: 200, maxX: 318, minZ: -18, maxZ: 18 },
     spawnPos: { x: 206, z: 0 },
@@ -17,11 +18,11 @@ export const DUNGEONS = {
     floorColor: 0x1d1b24,
     wallColor: 0x3b3545,
     accentColor: 0x9b30ff,
-    bossName: 'Tepegöz Kemik Kral [BOSS]',
+    bossName: translate('Tepegöz Kemik Kral [BOSS]'),
   },
   dungeon_2: {
     id: 'dungeon_2',
-    name: 'Kızıl Ork Kalesi',
+    name: translate('Kızıl Ork Kalesi'),
     reqLevel: 25,
     bounds: { minX: 340, maxX: 465, minZ: -20, maxZ: 20 },
     spawnPos: { x: 346, z: 0 },
@@ -29,11 +30,11 @@ export const DUNGEONS = {
     floorColor: 0x261a18,
     wallColor: 0x4d2b24,
     accentColor: 0xff5722,
-    bossName: 'Dev Tepegöz [BOSS]',
+    bossName: translate('Dev Tepegöz [BOSS]'),
   },
   dungeon_3: {
     id: 'dungeon_3',
-    name: 'Buzul Tapınağı',
+    name: translate('Buzul Tapınağı'),
     reqLevel: 45,
     bounds: { minX: 490, maxX: 618, minZ: -20, maxZ: 20 },
     spawnPos: { x: 496, z: 0 },
@@ -41,11 +42,11 @@ export const DUNGEONS = {
     floorColor: 0x172633,
     wallColor: 0x2f526b,
     accentColor: 0x22d3ee,
-    bossName: 'Buzul Ejderhası [BOSS]',
+    bossName: translate('Buzul Ejderhası [BOSS]'),
   },
   dungeon_4: {
     id: 'dungeon_4',
-    name: 'Kadim Ejderha Mabedi',
+    name: translate('Kadim Ejderha Mabedi'),
     reqLevel: 65,
     bounds: { minX: 640, maxX: 775, minZ: -22, maxZ: 22 },
     spawnPos: { x: 646, z: 0 },
@@ -53,7 +54,7 @@ export const DUNGEONS = {
     floorColor: 0x1a0e18,
     wallColor: 0x421833,
     accentColor: 0xff0055,
-    bossName: 'Kadim Ejderha İmp. [SON BOSS]',
+    bossName: translate('Kadim Ejderha İmp. [SON BOSS]'),
   },
 };
 
@@ -182,8 +183,8 @@ export function getXpForNextLevel(level) {
 export const CLASSES = {
   warrior: {
     id: 'warrior',
-    name: 'SAVAŞÇI',
-    title: 'Yakın Dövüş / Tank',
+    name: translate('SAVAŞÇI'),
+    title: translate('Yakın Dövüş / Tank'),
     icon: '⚔️',
     modelKey: 'knight',
     hpMult: 1.0,
@@ -194,12 +195,12 @@ export const CLASSES = {
     attackCooldown: 0.6,
     attackRange: 2.55,
     isRanged: false,
-    desc: 'Hava Kılıcı, Kılıç Çevirme, Hamle, Yer Sarsıntısı ve Ejderha Kükremesi ile güçlü yakın dövüşçü.',
+    desc: translate('Hava Kılıcı, Kılıç Çevirme, Hamle, Yer Sarsıntısı ve Ejderha Kükremesi ile güçlü yakın dövüşçü.'),
   },
   ninja: {
     id: 'ninja',
-    name: 'NİNJA',
-    title: 'Metin2 Suikastçı',
+    name: translate('NİNJA'),
+    title: translate('Metin2 Suikastçı'),
     icon: '🗡️',
     modelKey: 'rogue',
     hpMult: 0.9,
@@ -210,12 +211,12 @@ export const CLASSES = {
     attackCooldown: 0.46,
     attackRange: 2.35,
     isRanged: false,
-    desc: 'Kamuflaj (35sn görünmezlik), Suikast, Bıçak Çevirme, Zehirli Bulut ve Hızlı Saldırı ile seri suikastçı.',
+    desc: translate('Kamuflaj (35sn görünmezlik), Suikast, Bıçak Çevirme, Zehirli Bulut ve Hızlı Saldırı ile seri suikastçı.'),
   },
   mage: {
     id: 'mage',
-    name: 'MAGE',
-    title: 'Knight Online Büyücü',
+    name: translate('MAGE'),
+    title: translate('Knight Online Büyücü'),
     icon: '🔮',
     modelKey: 'mage',
     hpMult: 0.85,
@@ -226,7 +227,7 @@ export const CLASSES = {
     attackCooldown: 0.56,
     attackRange: 13.5,
     isRanged: true,
-    desc: 'Uzaktan büyü vuruşu, Ateş Topu, Süper Nova, Buz Novası, Şimşek ve Büyü Kalkanı ile alan hakimi.',
+    desc: translate('Uzaktan büyü vuruşu, Ateş Topu, Süper Nova, Buz Novası, Şimşek ve Büyü Kalkanı ile alan hakimi.'),
   },
 };
 
@@ -234,92 +235,92 @@ export const SKILLS = {
   // Warrior (Metin2 + Drakensang)
   aura: {
     id: 'aura',
-    name: 'Hava Kılıcı',
+    name: translate('Hava Kılıcı'),
     icon: '💠',
     cooldown: 65,
     duration: 60,
     mpCost: 20,
     damageMultiplier: 1.4,
-    desc: '60 sn +%40 Saldırı Gücü (At üstünde basılamaz)',
+    desc: translate('60 sn +%40 Saldırı Gücü (At üstünde basılamaz)'),
   },
   whirl: {
     id: 'whirl',
-    name: 'Kılıç Çevirme',
+    name: translate('Kılıç Çevirme'),
     icon: '🌀',
     cooldown: 6,
     mpCost: 25,
     radius: 3.6,
     damageMultiplier: 2.2,
-    desc: '3.6m etraftaki tüm düşmanlara AoE hasar',
+    desc: translate('3.6m etraftaki tüm düşmanlara AoE hasar'),
   },
   dash: {
     id: 'dash',
-    name: 'Hamle',
+    name: translate('Hamle'),
     icon: '⚡',
     cooldown: 8,
     mpCost: 20,
     maxDistance: 8.5,
     stunDuration: 1.5,
     damageMultiplier: 1.7,
-    desc: 'Hedefe atılır ve 1.5 sn sersemletir',
+    desc: translate('Hedefe atılır ve 1.5 sn sersemletir'),
   },
   warrior_hook: {
     id: 'warrior_hook',
-    name: 'Kanca Atışı',
+    name: translate('Kanca Atışı'),
     icon: '🪝',
     cooldown: 10,
     mpCost: 24,
     maxDistance: 32.0,
     stunDuration: 2.0,
     damageMultiplier: 1.95,
-    desc: 'Çok uzaktaki/kaçan düşmana kanca atıp kayarak vurur ve 2 sn dondurur (32m)',
+    desc: translate('Çok uzaktaki/kaçan düşmana kanca atıp kayarak vurur ve 2 sn dondurur (32m)'),
   },
   earthshatter: {
     id: 'earthshatter',
-    name: 'Yer Sarsıntısı',
+    name: translate('Yer Sarsıntısı'),
     icon: '🌋',
     cooldown: 10,
     mpCost: 35,
     radius: 4.5,
     damageMultiplier: 2.75,
-    desc: 'Drakensang tarzı yerden patlamalar çıkarır (4.5m AoE)',
+    desc: translate('Drakensang tarzı yerden patlamalar çıkarır (4.5m AoE)'),
   },
   dragonroar: {
     id: 'dragonroar',
-    name: 'Ejderha Kükremesi',
+    name: translate('Ejderha Kükremesi'),
     icon: '🔥',
     cooldown: 12,
     mpCost: 40,
     radius: 5.0,
     damageMultiplier: 3.1,
-    desc: 'Devasa ateş dalgası ile yüksek alan hasarı',
+    desc: translate('Devasa ateş dalgası ile yüksek alan hasarı'),
   },
 
   // Ninja (Metin2 Assassin)
   ambush: {
     id: 'ambush',
-    name: 'Suikast',
+    name: translate('Suikast'),
     icon: '🗡️',
     cooldown: 7,
     mpCost: 22,
     maxDistance: 9.0,
     damageMultiplier: 3.25,
     stealthBonusMultiplier: 1.65,
-    desc: 'Hedefe atılır; Kamuflajda vurursa ekstra kritik suikast vurur!',
+    desc: translate('Hedefe atılır; Kamuflajda vurursa ekstra kritik suikast vurur!'),
   },
   rolling_dagger: {
     id: 'rolling_dagger',
-    name: 'Bıçak Çevirme',
+    name: translate('Bıçak Çevirme'),
     icon: '🌪️',
     cooldown: 6,
     mpCost: 25,
     radius: 3.5,
     damageMultiplier: 2.6,
-    desc: 'Etrafındaki düşmanlara döner hançerle AoE hasar vurur',
+    desc: translate('Etrafındaki düşmanlara döner hançerle AoE hasar vurur'),
   },
   poison_cloud: {
     id: 'poison_cloud',
-    name: 'Zehirli Bulut',
+    name: translate('Zehirli Bulut'),
     icon: '☠️',
     cooldown: 11,
     mpCost: 30,
@@ -328,76 +329,76 @@ export const SKILLS = {
     damageMultiplier: 1.85,
     poisonDuration: 30,
     poisonChance: 0.65,
-    desc: 'Zehir bulutu fırlatır; %65 şansla 30 sn boyunca zehir hasarı verir',
+    desc: translate('Zehir bulutu fırlatır; %65 şansla 30 sn boyunca zehir hasarı verir'),
   },
   shadow_step: {
     id: 'shadow_step',
-    name: 'Hafif Adım',
+    name: translate('Hafif Adım'),
     icon: '💨',
     cooldown: 45,
     duration: 35,
     mpCost: 25,
     speedMultiplier: 1.32,
     regenPctPerSec: 0.04,
-    desc: '35 sn +%32 Hareket Hızı ve her saniye sürekli Can Yenileme sağlar',
+    desc: translate('35 sn +%32 Hareket Hızı ve her saniye sürekli Can Yenileme sağlar'),
   },
   fast_attack: {
     id: 'fast_attack',
-    name: 'Hızlı Saldırı',
+    name: translate('Hızlı Saldırı'),
     icon: '💨',
     cooldown: 8,
     mpCost: 24,
     maxDistance: 6.5,
     radius: 3.0,
     damageMultiplier: 2.7,
-    desc: 'Öne atılıp yıldırım hızında 3x bıçak darbesi vurur',
+    desc: translate('Öne atılıp yıldırım hızında 3x bıçak darbesi vurur'),
   },
   ninja_evade: {
     id: 'ninja_evade',
-    name: 'Gölge Sıyrılması',
+    name: translate('Gölge Sıyrılması'),
     icon: '🤸',
     cooldown: 7,
     mpCost: 18,
     maxDistance: 13.5,
     invulnDuration: 1.2,
-    desc: 'Saldırılardan kaçmak için farenin yönüne hızla takla atar (13.5m, 1.2 sn dokunulmazlık)',
+    desc: translate('Saldırılardan kaçmak için farenin yönüne hızla takla atar (13.5m, 1.2 sn dokunulmazlık)'),
   },
   stealth: {
     id: 'stealth',
-    name: 'Kamuflaj',
+    name: translate('Kamuflaj'),
     icon: '🥷',
     cooldown: 45,
     duration: 35,
     mpCost: 25,
-    desc: '35 sn görünmez ol! Vurunca görünür olur ve ilk vuruş +%55 fazla vurur',
+    desc: translate('35 sn görünmez ol! Vurunca görünür olur ve ilk vuruş +%55 fazla vurur'),
   },
 
   // Mage (Knight Online Flame / Glacier / Lightning)
   fireball: {
     id: 'fireball',
-    name: 'Ateş Topu',
+    name: translate('Ateş Topu'),
     icon: '☄️',
     cooldown: 2.8,
     mpCost: 18,
     range: 15.0,
     radius: 2.4,
     damageMultiplier: 2.35,
-    desc: 'Uzaktan hedefe ateş topu fırlatır ve küçük alanda patlatır',
+    desc: translate('Uzaktan hedefe ateş topu fırlatır ve küçük alanda patlatır'),
   },
   super_nova: {
     id: 'super_nova',
-    name: 'Süper Nova',
+    name: translate('Süper Nova'),
     icon: '🌋',
     cooldown: 9,
     mpCost: 42,
     range: 15.0,
     radius: 5.8,
     damageMultiplier: 3.3,
-    desc: 'Knight Online tarzı dev Flame Nova! Hedef bölgede 5.8m meteor patlaması',
+    desc: translate('Knight Online tarzı dev Flame Nova! Hedef bölgede 5.8m meteor patlaması'),
   },
   frost_nova: {
     id: 'frost_nova',
-    name: 'Buz Novası',
+    name: translate('Buz Novası'),
     icon: '❄️',
     cooldown: 10,
     mpCost: 38,
@@ -405,11 +406,11 @@ export const SKILLS = {
     radius: 5.6,
     chillDuration: 4.5,
     damageMultiplier: 2.65,
-    desc: 'Glacier Nova! 5.6m alanda buz hasarı vurur ve düşmanları %55 yavaşlatır',
+    desc: translate('Glacier Nova! 5.6m alanda buz hasarı vurur ve düşmanları %55 yavaşlatır'),
   },
   chain_lightning: {
     id: 'chain_lightning',
-    name: 'Chain Lightning',
+    name: translate('Chain Lightning'),
     icon: '⚡',
     cooldown: 0.3,
     mpCost: 6,
@@ -418,27 +419,27 @@ export const SKILLS = {
     maxTargets: 5,
     stunDuration: 0.45,
     damageMultiplier: 1.45,
-    desc: '0.3 sn dolum! Her basışta hedefe ve yakındaki düşmanlara zincirleme şimşek çakar',
+    desc: translate('0.3 sn dolum! Her basışta hedefe ve yakındaki düşmanlara zincirleme şimşek çakar'),
   },
   mage_teleport: {
     id: 'mage_teleport',
-    name: 'Teleport',
+    name: translate('Teleport'),
     icon: '🌀',
     cooldown: 6,
     mpCost: 20,
     maxDistance: 18.0,
-    desc: 'Farenin olduğu noktaya Drakensang tarzı anında ışınlanır (Maks. 18m)',
+    desc: translate('Farenin olduğu noktaya Drakensang tarzı anında ışınlanır (Maks. 18m)'),
   },
   arcane_shield: {
     id: 'arcane_shield',
-    name: 'Büyü Kalkanı',
+    name: translate('Büyü Kalkanı'),
     icon: '🛡️',
     cooldown: 45,
     duration: 25,
     mpCost: 30,
     damageMultiplier: 1.25,
     damageReduction: 0.35,
-    desc: '25 sn alınan hasarı %35 azaltır ve büyü gücünü %25 artırır',
+    desc: translate('25 sn alınan hasarı %35 azaltır ve büyü gücünü %25 artırır'),
   },
 };
 
@@ -480,7 +481,7 @@ export const DEFAULT_QUICKBAR_ORDER = CLASS_QUICKBARS.warrior;
 // 10 Distinct Metin Tiers with real Level & Difficulty Scaling + 1/5th Drop Rates
 export const METIN_TIERS = {
   metin_1: {
-    name: 'Üzüntü Metini (Lv.5)',
+    name: translate('Üzüntü Metini (Lv.5)'),
     level: 5,
     maxHp: 460,
     xp: 55,
@@ -498,7 +499,7 @@ export const METIN_TIERS = {
     essenceChance: 0.02,
   },
   metin_2: {
-    name: 'Dövüş Metini (Lv.12)',
+    name: translate('Dövüş Metini (Lv.12)'),
     level: 12,
     maxHp: 900,
     xp: 95,
@@ -516,7 +517,7 @@ export const METIN_TIERS = {
     essenceChance: 0.03,
   },
   metin_3: {
-    name: 'Savaş Metini (Lv.18)',
+    name: translate('Savaş Metini (Lv.18)'),
     level: 18,
     maxHp: 1550,
     xp: 150,
@@ -534,7 +535,7 @@ export const METIN_TIERS = {
     essenceChance: 0.04,
   },
   metin_4: {
-    name: 'Açgözlülük Metini (Lv.24)',
+    name: translate('Açgözlülük Metini (Lv.24)'),
     level: 24,
     maxHp: 2400,
     xp: 230,
@@ -552,7 +553,7 @@ export const METIN_TIERS = {
     essenceChance: 0.06,
   },
   metin_5: {
-    name: 'Siyah Metin (Lv.30)',
+    name: translate('Siyah Metin (Lv.30)'),
     level: 30,
     maxHp: 3500,
     xp: 330,
@@ -570,7 +571,7 @@ export const METIN_TIERS = {
     essenceChance: 0.08,
   },
   metin_6: {
-    name: 'Karanlık Metin (Lv.36)',
+    name: translate('Karanlık Metin (Lv.36)'),
     level: 36,
     maxHp: 4900,
     xp: 450,
@@ -588,7 +589,7 @@ export const METIN_TIERS = {
     essenceChance: 0.1,
   },
   metin_7: {
-    name: 'Kıskançlık Metini (Lv.44)',
+    name: translate('Kıskançlık Metini (Lv.44)'),
     level: 44,
     maxHp: 6800,
     xp: 620,
@@ -606,7 +607,7 @@ export const METIN_TIERS = {
     essenceChance: 0.12,
   },
   metin_8: {
-    name: 'Ruh Metini (Lv.52)',
+    name: translate('Ruh Metini (Lv.52)'),
     level: 52,
     maxHp: 9400,
     xp: 840,
@@ -624,7 +625,7 @@ export const METIN_TIERS = {
     essenceChance: 0.15,
   },
   metin_9: {
-    name: 'Gölge Metini (Lv.62)',
+    name: translate('Gölge Metini (Lv.62)'),
     level: 62,
     maxHp: 13500,
     xp: 1150,
@@ -642,7 +643,7 @@ export const METIN_TIERS = {
     essenceChance: 0.18,
   },
   metin_10: {
-    name: 'Katil Metini (Lv.72)',
+    name: translate('Katil Metini (Lv.72)'),
     level: 72,
     maxHp: 19500,
     xp: 1600,
@@ -663,7 +664,7 @@ export const METIN_TIERS = {
 
 export const MONSTER_TYPES = {
   skeleton: {
-    name: 'İskelet (Lv.6)',
+    name: translate('İskelet (Lv.6)'),
     level: 6,
     maxHp: 105,
     xp: 28,
@@ -684,7 +685,7 @@ export const MONSTER_TYPES = {
     minimapColor: '#ff9f2e',
   },
   wolf: {
-    name: 'Alfa Kurt (Lv.15)',
+    name: translate('Alfa Kurt (Lv.15)'),
     level: 15,
     maxHp: 260,
     xp: 58,
@@ -705,7 +706,7 @@ export const MONSTER_TYPES = {
     minimapColor: '#ffd43b',
   },
   boss_skeleton: {
-    name: 'Tepegöz Kemik Kral [BOSS] (Lv.16)',
+    name: translate('Tepegöz Kemik Kral [BOSS] (Lv.16)'),
     level: 16,
     isBoss: true,
     isDungeonBoss: true,
@@ -728,7 +729,7 @@ export const MONSTER_TYPES = {
     minimapColor: '#ff4d6d',
   },
   orc: {
-    name: 'Vahşi Ork (Lv.28)',
+    name: translate('Vahşi Ork (Lv.28)'),
     level: 28,
     maxHp: 620,
     xp: 130,
@@ -749,7 +750,7 @@ export const MONSTER_TYPES = {
     minimapColor: '#76d94c',
   },
   boss_orc: {
-    name: 'Kızıl Ork Şefi [BOSS] (Lv.34)',
+    name: translate('Kızıl Ork Şefi [BOSS] (Lv.34)'),
     level: 34,
     isBoss: true,
     maxHp: 4200,
@@ -771,7 +772,7 @@ export const MONSTER_TYPES = {
     minimapColor: '#ff4d6d',
   },
   boss_cyclops: {
-    name: 'Dev Tepegöz [BOSS] (Lv.36)',
+    name: translate('Dev Tepegöz [BOSS] (Lv.36)'),
     level: 36,
     isBoss: true,
     isDungeonBoss: true,
@@ -794,7 +795,7 @@ export const MONSTER_TYPES = {
     minimapColor: '#ff4d6d',
   },
   ice_golem: {
-    name: 'Buz Golemi (Lv.46)',
+    name: translate('Buz Golemi (Lv.46)'),
     level: 46,
     maxHp: 1450,
     xp: 265,
@@ -815,7 +816,7 @@ export const MONSTER_TYPES = {
     minimapColor: '#3bc9db',
   },
   boss_ice_golem: {
-    name: 'Buzul Golem Kralı [BOSS] (Lv.50)',
+    name: translate('Buzul Golem Kralı [BOSS] (Lv.50)'),
     level: 50,
     isBoss: true,
     maxHp: 22000,
@@ -837,7 +838,7 @@ export const MONSTER_TYPES = {
     minimapColor: '#22b8cf',
   },
   boss_ice: {
-    name: 'Buzul Ejderhası [BOSS] (Lv.54)',
+    name: translate('Buzul Ejderhası [BOSS] (Lv.54)'),
     level: 54,
     isBoss: true,
     isDungeonBoss: true,
@@ -860,7 +861,7 @@ export const MONSTER_TYPES = {
     minimapColor: '#22b8cf',
   },
   dark_knight: {
-    name: 'Karanlık Şövalye (Lv.62)',
+    name: translate('Karanlık Şövalye (Lv.62)'),
     level: 62,
     maxHp: 2600,
     xp: 440,
@@ -881,7 +882,7 @@ export const MONSTER_TYPES = {
     minimapColor: '#c47dff',
   },
   boss_lord: {
-    name: 'Karanlık Lord [BOSS] (Lv.68)',
+    name: translate('Karanlık Lord [BOSS] (Lv.68)'),
     level: 68,
     isBoss: true,
     maxHp: 11500,
@@ -903,7 +904,7 @@ export const MONSTER_TYPES = {
     minimapColor: '#ff2b70',
   },
   dungeon_guard: {
-    name: 'Zindan Muhafızı (Lv.72)',
+    name: translate('Zindan Muhafızı (Lv.72)'),
     level: 72,
     maxHp: 3800,
     xp: 640,
@@ -924,7 +925,7 @@ export const MONSTER_TYPES = {
     minimapColor: '#ff8787',
   },
   final_boss: {
-    name: 'Kadim Ejderha İmp. [SON BOSS] (Lv.85)',
+    name: translate('Kadim Ejderha İmp. [SON BOSS] (Lv.85)'),
     level: 85,
     isBoss: true,
     isDungeonBoss: true,
@@ -951,21 +952,21 @@ export const MONSTER_TYPES = {
 
 // Fixed Knight Online / Metin2 Paperdoll Slots
 export const EQUIP_SLOTS = [
-  { id: 'earring', label: 'Küpe', icon: '💎', area: 'earring' },
-  { id: 'helmet', label: 'Kafalık', icon: '🪖', area: 'helmet' },
-  { id: 'necklace', label: 'Kolye', icon: '📿', area: 'necklace' },
-  { id: 'weapon', label: 'Silah', icon: '🗡️', area: 'weapon' },
-  { id: 'armor', label: 'Zırh', icon: '🥋', area: 'armor' },
-  { id: 'shield', label: 'Kalkan', icon: '🛡️', area: 'shield' },
-  { id: 'belt', label: 'Kemer', icon: '🎗️', area: 'belt' },
-  { id: 'boots', label: 'Ayakkabı', icon: '🥾', area: 'boots' },
-  { id: 'mount', label: 'Binek', icon: '🐎', area: 'mount' },
+  { id: 'earring', label: translate('Küpe'), icon: '💎', area: 'earring' },
+  { id: 'helmet', label: translate('Kafalık'), icon: '🪖', area: 'helmet' },
+  { id: 'necklace', label: translate('Kolye'), icon: '📿', area: 'necklace' },
+  { id: 'weapon', label: translate('Silah'), icon: '🗡️', area: 'weapon' },
+  { id: 'armor', label: translate('Zırh'), icon: '🥋', area: 'armor' },
+  { id: 'shield', label: translate('Kalkan'), icon: '🛡️', area: 'shield' },
+  { id: 'belt', label: translate('Kemer'), icon: '🎗️', area: 'belt' },
+  { id: 'boots', label: translate('Ayakkabı'), icon: '🥾', area: 'boots' },
+  { id: 'mount', label: translate('Binek'), icon: '🐎', area: 'mount' },
 ];
 
 export const ITEM_TEMPLATES = {
   war_sword: {
     templateId: 'war_sword',
-    name: 'Savaş Kılıcı',
+    name: translate('Savaş Kılıcı'),
     slot: 'weapon',
     weaponClass: 'warrior',
     reqLevel: 1,
@@ -983,7 +984,7 @@ export const ITEM_TEMPLATES = {
   },
   longsword: {
     templateId: 'longsword',
-    name: 'Uzun Kılıç',
+    name: translate('Uzun Kılıç'),
     slot: 'weapon',
     weaponClass: 'warrior',
     reqLevel: 4,
@@ -1001,7 +1002,7 @@ export const ITEM_TEMPLATES = {
   },
   exorcism_sword: {
     templateId: 'exorcism_sword',
-    name: 'Şeytan Çıkarma Kılıcı',
+    name: translate('Şeytan Çıkarma Kılıcı'),
     slot: 'weapon',
     weaponClass: 'warrior',
     reqLevel: 14,
@@ -1019,7 +1020,7 @@ export const ITEM_TEMPLATES = {
   },
   holy_dragon_sword: {
     templateId: 'holy_dragon_sword',
-    name: 'Kutsal Ejder Kılıcı',
+    name: translate('Kutsal Ejder Kılıcı'),
     slot: 'weapon',
     weaponClass: 'warrior',
     reqLevel: 22,
@@ -1038,7 +1039,7 @@ export const ITEM_TEMPLATES = {
   },
   abyssal_greatsword: {
     templateId: 'abyssal_greatsword',
-    name: 'Cehennem Pala Kılıcı',
+    name: translate('Cehennem Pala Kılıcı'),
     slot: 'weapon',
     weaponClass: 'warrior',
     reqLevel: 45,
@@ -1058,7 +1059,7 @@ export const ITEM_TEMPLATES = {
   // Ninja Daggers
   iron_dagger: {
     templateId: 'iron_dagger',
-    name: 'Demir Hançer',
+    name: translate('Demir Hançer'),
     slot: 'weapon',
     weaponClass: 'ninja',
     reqLevel: 1,
@@ -1076,7 +1077,7 @@ export const ITEM_TEMPLATES = {
   },
   shadow_dagger: {
     templateId: 'shadow_dagger',
-    name: 'Gölge Hançeri',
+    name: translate('Gölge Hançeri'),
     slot: 'weapon',
     weaponClass: 'ninja',
     reqLevel: 14,
@@ -1094,7 +1095,7 @@ export const ITEM_TEMPLATES = {
   },
   dragon_dagger: {
     templateId: 'dragon_dagger',
-    name: 'Ejderha Dişi Hançer',
+    name: translate('Ejderha Dişi Hançer'),
     slot: 'weapon',
     weaponClass: 'ninja',
     reqLevel: 22,
@@ -1113,7 +1114,7 @@ export const ITEM_TEMPLATES = {
   },
   blood_moon_dagger: {
     templateId: 'blood_moon_dagger',
-    name: 'Kanlı Ay Hançeri',
+    name: translate('Kanlı Ay Hançeri'),
     slot: 'weapon',
     weaponClass: 'ninja',
     reqLevel: 45,
@@ -1133,7 +1134,7 @@ export const ITEM_TEMPLATES = {
   // Mage Staffs
   apprentice_staff: {
     templateId: 'apprentice_staff',
-    name: 'Çırak Asası',
+    name: translate('Çırak Asası'),
     slot: 'weapon',
     weaponClass: 'mage',
     reqLevel: 1,
@@ -1151,7 +1152,7 @@ export const ITEM_TEMPLATES = {
   },
   arcane_staff: {
     templateId: 'arcane_staff',
-    name: 'Alev & Buz Asası',
+    name: translate('Alev & Buz Asası'),
     slot: 'weapon',
     weaponClass: 'mage',
     reqLevel: 14,
@@ -1169,7 +1170,7 @@ export const ITEM_TEMPLATES = {
   },
   astral_staff: {
     templateId: 'astral_staff',
-    name: 'Astral Yıldırım Asası',
+    name: translate('Astral Yıldırım Asası'),
     slot: 'weapon',
     weaponClass: 'mage',
     reqLevel: 22,
@@ -1188,7 +1189,7 @@ export const ITEM_TEMPLATES = {
   },
   eternal_staff: {
     templateId: 'eternal_staff',
-    name: 'Kadim Ejder Asası',
+    name: translate('Kadim Ejder Asası'),
     slot: 'weapon',
     weaponClass: 'mage',
     reqLevel: 45,
@@ -1207,7 +1208,7 @@ export const ITEM_TEMPLATES = {
 
   iron_shield: {
     templateId: 'iron_shield',
-    name: 'Beşgen Kalkan',
+    name: translate('Beşgen Kalkan'),
     slot: 'shield',
     reqLevel: 1,
     icon: '🛡️',
@@ -1223,7 +1224,7 @@ export const ITEM_TEMPLATES = {
   },
   falcon_shield: {
     templateId: 'falcon_shield',
-    name: 'Şahin Kalkan',
+    name: translate('Şahin Kalkan'),
     slot: 'shield',
     reqLevel: 14,
     rare: true,
@@ -1239,7 +1240,7 @@ export const ITEM_TEMPLATES = {
   },
   titan_shield: {
     templateId: 'titan_shield',
-    name: 'Titan Kalkanı',
+    name: translate('Titan Kalkanı'),
     slot: 'shield',
     reqLevel: 22,
     mythic: true,
@@ -1256,7 +1257,7 @@ export const ITEM_TEMPLATES = {
 
   plate_armor: {
     templateId: 'plate_armor',
-    name: 'Ejderha Plaka Zırh',
+    name: translate('Ejderha Plaka Zırh'),
     slot: 'armor',
     reqLevel: 1,
     icon: '🥋',
@@ -1272,7 +1273,7 @@ export const ITEM_TEMPLATES = {
   },
   spirit_armor: {
     templateId: 'spirit_armor',
-    name: 'Ruh Plaka Zırh',
+    name: translate('Ruh Plaka Zırh'),
     slot: 'armor',
     reqLevel: 14,
     rare: true,
@@ -1288,7 +1289,7 @@ export const ITEM_TEMPLATES = {
   },
   blue_steel_armor: {
     templateId: 'blue_steel_armor',
-    name: 'Mavi Çelik Zırh',
+    name: translate('Mavi Çelik Zırh'),
     slot: 'armor',
     reqLevel: 22,
     mythic: true,
@@ -1305,7 +1306,7 @@ export const ITEM_TEMPLATES = {
 
   iron_helmet: {
     templateId: 'iron_helmet',
-    name: 'Demir Kask',
+    name: translate('Demir Kask'),
     slot: 'helmet',
     reqLevel: 1,
     icon: '🪖',
@@ -1321,7 +1322,7 @@ export const ITEM_TEMPLATES = {
   },
   ghost_helmet: {
     templateId: 'ghost_helmet',
-    name: 'Hayalet Maske Başlık',
+    name: translate('Hayalet Maske Başlık'),
     slot: 'helmet',
     reqLevel: 14,
     rare: true,
@@ -1337,7 +1338,7 @@ export const ITEM_TEMPLATES = {
   },
   fear_mask: {
     templateId: 'fear_mask',
-    name: 'Korku Maskesi',
+    name: translate('Korku Maskesi'),
     slot: 'helmet',
     reqLevel: 22,
     mythic: true,
@@ -1354,7 +1355,7 @@ export const ITEM_TEMPLATES = {
 
   leather_boots: {
     templateId: 'leather_boots',
-    name: 'Deri Çizme',
+    name: translate('Deri Çizme'),
     slot: 'boots',
     reqLevel: 1,
     icon: '🥾',
@@ -1369,7 +1370,7 @@ export const ITEM_TEMPLATES = {
   },
   qilin_boots: {
     templateId: 'qilin_boots',
-    name: 'Kirin Ayakkabı',
+    name: translate('Kirin Ayakkabı'),
     slot: 'boots',
     reqLevel: 18,
     mythic: true,
@@ -1385,7 +1386,7 @@ export const ITEM_TEMPLATES = {
 
   jade_necklace: {
     templateId: 'jade_necklace',
-    name: 'Yeşim Kolye',
+    name: translate('Yeşim Kolye'),
     slot: 'necklace',
     reqLevel: 2,
     icon: '📿',
@@ -1400,7 +1401,7 @@ export const ITEM_TEMPLATES = {
   },
   heaven_tear_necklace: {
     templateId: 'heaven_tear_necklace',
-    name: 'Cennetin Gözü Kolye',
+    name: translate('Cennetin Gözü Kolye'),
     slot: 'necklace',
     reqLevel: 18,
     mythic: true,
@@ -1416,7 +1417,7 @@ export const ITEM_TEMPLATES = {
 
   ebony_earring: {
     templateId: 'ebony_earring',
-    name: 'Abanoz Küpe',
+    name: translate('Abanoz Küpe'),
     slot: 'earring',
     reqLevel: 2,
     icon: '💎',
@@ -1430,7 +1431,7 @@ export const ITEM_TEMPLATES = {
   },
   heaven_tear_earring: {
     templateId: 'heaven_tear_earring',
-    name: 'Cennetin Gözü Küpe',
+    name: translate('Cennetin Gözü Küpe'),
     slot: 'earring',
     reqLevel: 18,
     mythic: true,
@@ -1445,7 +1446,7 @@ export const ITEM_TEMPLATES = {
 
   leather_belt: {
     templateId: 'leather_belt',
-    name: 'Keten Kemer',
+    name: translate('Keten Kemer'),
     slot: 'belt',
     reqLevel: 2,
     icon: '🎗️',
@@ -1461,7 +1462,7 @@ export const ITEM_TEMPLATES = {
   },
   soul_belt: {
     templateId: 'soul_belt',
-    name: 'Ruh Kemeri',
+    name: translate('Ruh Kemeri'),
     slot: 'belt',
     reqLevel: 18,
     mythic: true,
@@ -1478,7 +1479,7 @@ export const ITEM_TEMPLATES = {
 
   hp_potion: {
     templateId: 'hp_potion',
-    name: 'Kırmızı İksir',
+    name: translate('Kırmızı İksir'),
     slot: 'consumable',
     reqLevel: 1,
     icon: '🧪',
@@ -1489,7 +1490,7 @@ export const ITEM_TEMPLATES = {
   },
   mp_potion: {
     templateId: 'mp_potion',
-    name: 'Mavi İksir',
+    name: translate('Mavi İksir'),
     slot: 'consumable',
     reqLevel: 1,
     icon: '⚗️',
@@ -1500,7 +1501,7 @@ export const ITEM_TEMPLATES = {
   },
   upgrade_scroll: {
     templateId: 'upgrade_scroll',
-    name: 'Basma Kağıdı',
+    name: translate('Basma Kağıdı'),
     slot: 'material',
     reqLevel: 1,
     icon: '📜',
@@ -1510,7 +1511,7 @@ export const ITEM_TEMPLATES = {
   },
   dark_essence: {
     templateId: 'dark_essence',
-    name: 'Karanlık Öz',
+    name: translate('Karanlık Öz'),
     slot: 'material',
     reqLevel: 1,
     rare: true,
@@ -1523,7 +1524,7 @@ export const ITEM_TEMPLATES = {
   // High-Tier Armor & Accessories
   crimson_knight_armor: {
     templateId: 'crimson_knight_armor',
-    name: 'Kadim Ejder Zırhı',
+    name: translate('Kadim Ejder Zırhı'),
     slot: 'armor',
     reqLevel: 45,
     mythic: true,
@@ -1539,7 +1540,7 @@ export const ITEM_TEMPLATES = {
   },
   celestial_boots: {
     templateId: 'celestial_boots',
-    name: 'Anka Ayakkabı',
+    name: translate('Anka Ayakkabı'),
     slot: 'boots',
     reqLevel: 30,
     rare: true,
@@ -1555,7 +1556,7 @@ export const ITEM_TEMPLATES = {
   },
   dragon_necklace: {
     templateId: 'dragon_necklace',
-    name: 'Ejderha Kolyesi',
+    name: translate('Ejderha Kolyesi'),
     slot: 'necklace',
     reqLevel: 32,
     rare: true,
@@ -1572,7 +1573,7 @@ export const ITEM_TEMPLATES = {
   // Equipable Mounts (Binek Slotu)
   mount_wolf: {
     templateId: 'mount_wolf',
-    name: 'Savaş Kurdu Bineği',
+    name: translate('Savaş Kurdu Bineği'),
     slot: 'mount',
     mountKind: 'wolf',
     reqLevel: 5,
@@ -1587,7 +1588,7 @@ export const ITEM_TEMPLATES = {
   },
   mount_serpent: {
     templateId: 'mount_serpent',
-    name: 'Dev Yılan Bineği',
+    name: translate('Dev Yılan Bineği'),
     slot: 'mount',
     mountKind: 'serpent',
     reqLevel: 20,
@@ -1602,7 +1603,7 @@ export const ITEM_TEMPLATES = {
   },
   mount_dragon: {
     templateId: 'mount_dragon',
-    name: 'Küçük Ejderha Bineği',
+    name: translate('Küçük Ejderha Bineği'),
     slot: 'mount',
     mountKind: 'dragon',
     reqLevel: 40,
@@ -1705,80 +1706,80 @@ export const EVOLUTION_COST = {
 export const QUEST_DEFINITIONS = [
   {
     id: 'q_skeletons',
-    title: 'İlk Av: İskelet Temizliği',
-    desc: 'Yakın çayırda 3 İskelet kes.',
+    title: translate('İlk Av: İskelet Temizliği'),
+    desc: translate('Yakın çayırda 3 İskelet kes.'),
     targetType: 'kill_skeleton',
     required: 3,
     rewards: { gold: 140, scrolls: 2, essence: 0, xp: 90 },
   },
   {
     id: 'q_metin',
-    title: 'Metin Avcısı',
-    desc: 'Herhangi bir Metin Taşı kır.',
+    title: translate('Metin Avcısı'),
+    desc: translate('Herhangi bir Metin Taşı kır.'),
     targetType: 'kill_metin',
     required: 1,
     rewards: { gold: 200, scrolls: 3, essence: 0, xp: 140 },
   },
   {
     id: 'q_level5',
-    title: 'Güçlenen Savaşçı',
-    desc: 'Seviye 5 ol.',
+    title: translate('Güçlenen Savaşçı'),
+    desc: translate('Seviye 5 ol.'),
     targetType: 'reach_level_5',
     required: 1,
     rewards: { gold: 260, scrolls: 3, essence: 1, xp: 180 },
   },
   {
     id: 'q_upgrade',
-    title: 'Demircinin Çırağı',
-    desc: 'Bir eşyayı +4 veya üstüne bas.',
+    title: translate('Demircinin Çırağı'),
+    desc: translate('Bir eşyayı +4 veya üstüne bas.'),
     targetType: 'upgrade_4',
     required: 1,
     rewards: { gold: 300, scrolls: 3, essence: 1, xp: 200 },
   },
   {
     id: 'q_dungeon_1',
-    title: 'Ölüler Mahzeni',
-    desc: 'Lv.10+ Zindan: Ölüler Mahzeni’ne gir.',
+    title: translate('Ölüler Mahzeni'),
+    desc: translate('Lv.10+ Zindan: Ölüler Mahzeni’ne gir.'),
     targetType: 'enter_dungeon_1',
     required: 1,
     rewards: { gold: 350, scrolls: 4, essence: 1, xp: 280 },
   },
   {
     id: 'q_orcs',
-    title: 'Ork Vadisi Seferi',
-    desc: 'Ork Vadisinde 3 Vahşi Ork kes.',
+    title: translate('Ork Vadisi Seferi'),
+    desc: translate('Ork Vadisinde 3 Vahşi Ork kes.'),
     targetType: 'kill_orc',
     required: 3,
     rewards: { gold: 520, scrolls: 4, essence: 1, xp: 420 },
   },
   {
     id: 'q_boss_orc',
-    title: 'Ork İmparatoru',
-    desc: 'Kızıl Ork İmparatoru [BOSS] kes.',
+    title: translate('Ork İmparatoru'),
+    desc: translate('Kızıl Ork İmparatoru [BOSS] kes.'),
     targetType: 'kill_boss_orc',
     required: 1,
     rewards: { gold: 780, scrolls: 5, essence: 2, xp: 680 },
   },
   {
     id: 'q_ice',
-    title: 'Buzul Muhafızları',
-    desc: 'Buzul Geçidinde 3 Buz Golemi kes.',
+    title: translate('Buzul Muhafızları'),
+    desc: translate('Buzul Geçidinde 3 Buz Golemi kes.'),
     targetType: 'kill_ice_golem',
     required: 3,
     rewards: { gold: 950, scrolls: 5, essence: 2, xp: 900 },
   },
   {
     id: 'q_upgrade7',
-    title: 'Parlayan Çelik',
-    desc: 'Bir eşyayı +7 veya üstüne bas.',
+    title: translate('Parlayan Çelik'),
+    desc: translate('Bir eşyayı +7 veya üstüne bas.'),
     targetType: 'upgrade_7',
     required: 1,
     rewards: { gold: 1100, scrolls: 6, essence: 2, xp: 950 },
   },
   {
     id: 'q_final_boss',
-    title: 'Kadim Ejderha İmparatoru',
-    desc: 'Zindan 4: Kadim Ejderha İmp. [SON BOSS] kes!',
+    title: translate('Kadim Ejderha İmparatoru'),
+    desc: translate('Zindan 4: Kadim Ejderha İmp. [SON BOSS] kes!'),
     targetType: 'kill_final_boss',
     required: 1,
     rewards: { gold: 4000, scrolls: 12, essence: 6, xp: 3500 },
@@ -1799,7 +1800,7 @@ export function getItemStats(item) {
 
 export function getItemDisplayName(item) {
   const tpl = ITEM_TEMPLATES[item.templateId];
-  if (!tpl) return 'Eşya';
+  if (!tpl) return translate('Eşya');
   return tpl.upgradeable ? `+${item.level || 0} ${tpl.name}` : tpl.name;
 }
 

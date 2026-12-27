@@ -1,3 +1,4 @@
+import { translate } from '../i18n/index.js';
 import * as THREE from 'three';
 import {
   ITEM_TEMPLATES,
@@ -52,11 +53,11 @@ export class LootSystem {
     if (tpl) {
       labelText = tpl.upgradeable ? `+0 ${tpl.name}` : tpl.name;
     } else if (type === 'sword') {
-      labelText = '+0 Savaş Kılıcı';
+      labelText = translate('+0 Savaş Kılıcı');
     } else if (type === 'scroll') {
-      labelText = 'Basma Kağıdı';
+      labelText = translate('Basma Kağıdı');
     } else {
-      labelText = `${amount} Altın`;
+      labelText = `${amount} ${translate("Altın")}`;
     }
 
     const el = document.createElement('div');
@@ -148,7 +149,7 @@ export class LootSystem {
       const dropId = this.pickRandom(pool.rare);
       this.spawnLoot('rare', monster.x, monster.z, 1, dropId, monster.dungeonId);
       if (spec.isDungeonBoss) {
-        this.onToast(`${monster.name} yenildi! Efsanevi ganimet düştü!`);
+        this.onToast(`${monster.name} ${translate("yenildi! Efsanevi ganimet düştü!")}`);
       }
     }
     if (Math.random() <= spec.essenceChance) {
@@ -166,16 +167,16 @@ export class LootSystem {
 
     if (item.type === 'gold') {
       this.inventory.addGold(item.amount);
-      this.vfx.spawnFloatingText(item.x, 1.4, item.z, `+${item.amount} Altın`, 'info-text');
+      this.vfx.spawnFloatingText(item.x, 1.4, item.z, `+${item.amount} ${translate("Altın")}`, 'info-text');
     } else if (item.type === 'scroll') {
       this.inventory.addItem('upgrade_scroll', 0, item.amount);
-      this.vfx.spawnFloatingText(item.x, 1.4, item.z, '+1 Basma Kağıdı', 'info-text');
-      this.onToast('Envantere eklendi: Basma Kağıdı');
+      this.vfx.spawnFloatingText(item.x, 1.4, item.z, translate('+1 Basma Kağıdı'), 'info-text');
+      this.onToast(translate('Envantere eklendi: Basma Kağıdı'));
     } else {
       const tplId = item.templateId || 'war_sword';
       this.inventory.addItem(tplId, 0);
       this.vfx.spawnFloatingText(item.x, 1.4, item.z, item.labelText, 'info-text');
-      this.onToast(`Envantere eklendi: ${item.labelText}`);
+      this.onToast(`${translate("Envantere eklendi:")} ${item.labelText}`);
     }
     return true;
   }

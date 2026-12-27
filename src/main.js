@@ -1,3 +1,4 @@
+import { translate, localizePage } from './i18n/index.js';
 import * as THREE from 'three';
 import {
   ARMOR_SHOP_STOCK,
@@ -31,6 +32,8 @@ import { NetworkSync } from './game/NetworkSync.js';
 import { MeshFactory } from './game/MeshFactory.js';
 import { modelLoader } from './game/ModelLoader.js';
 import { soundFX } from './game/SoundFX.js';
+
+localizePage();
 
 // Preload all CC0 KayKit .glb 3D character models before building world & entities
 await modelLoader.preloadAll();
@@ -188,7 +191,7 @@ function openDeathModal() {
   deathWaitRemaining = 4.0;
   btnReviveHere.disabled = true;
   btnReviveTown.disabled = true;
-  deathCountdownEl.textContent = `Yeniden doğmak için bekle: ${deathWaitRemaining.toFixed(1)}s`;
+  deathCountdownEl.textContent = `${translate("Yeniden doğmak için bekle:")} ${deathWaitRemaining.toFixed(1)}s`;
   deathModal.classList.remove('hidden');
 }
 
@@ -215,7 +218,7 @@ networkSync.onPartyKillCredit = (msg) => {
   if (msg.xp) {
     const share = Math.max(5, Math.round(msg.xp * 0.8));
     player.gainXp(share);
-    showToast(`Parti XP Paylaşımı: +${share} XP`);
+    showToast(`${translate("Parti XP Paylaşımı: +")}${share} XP`);
   }
   if (msg.kind === 'skeleton') quests.recordEvent('kill_skeleton');
   else if (msg.kind === 'metin') quests.recordEvent('kill_metin');
@@ -288,7 +291,7 @@ async function refreshAccountsList() {
   const list = await AccountService.listAccounts();
   savedAccountsList.innerHTML = '';
   if (list.length === 0) {
-    savedAccountsList.innerHTML = `<div class="modal-sub" style="text-align:left;">Henüz hesap yok. Soldan yeni hesap oluşturabilirsin.</div>`;
+    savedAccountsList.innerHTML = `<div class="modal-sub" style="text-align:left;">${translate("Henüz hesap yok. Soldan yeni hesap oluşturabilirsin.")}</div>`;
     return;
   }
   for (const acc of list) {
@@ -296,8 +299,8 @@ async function refreshAccountsList() {
     row.className = 'saved-acc-row';
     const charCount = acc.characters?.length || 0;
     row.innerHTML = `
-      <div><strong>${acc.username}</strong> <span style="color:var(--text-muted);font-size:11px;">(${charCount} Karakter)</span></div>
-      <button class="shop-buy-btn" type="button" style="margin:0;">Hesaba Gir</button>
+      <div><strong>${acc.username}</strong> <span style="color:var(--text-muted);font-size:11px;">(${charCount} ${translate("Karakter)")}</span></div>
+      <button class="shop-buy-btn" type="button" style="margin:0;">${translate("Hesaba Gir")}</button>
     `;
     row.querySelector('button').addEventListener('click', async () => {
       const res = await AccountService.quickEnterAccount(acc.username);
@@ -357,7 +360,7 @@ function enterGameWithCharacter(account, character) {
     clanName: player.clanName,
     dungeonId: player.currentDungeonId,
   });
-  showToast(`Hoş geldin ${character.name} (${clsSpec.name} · Lv.${player.level})!`);
+  showToast(`${translate("Hoş geldin")} ${character.name} (${clsSpec.name} · Lv.${player.level})!`);
   saveGameNow();
 }
 
@@ -371,7 +374,7 @@ function showCharacterStep(account) {
 
   const chars = account.characters || [];
   if (chars.length === 0) {
-    charListEl.innerHTML = `<div class="modal-sub" style="text-align:left;grid-column:1/-1;">Bu hesapta karakter yok. Aşağıdan ilk karakterini oluşturabilirsin!</div>`;
+    charListEl.innerHTML = `<div class="modal-sub" style="text-align:left;grid-column:1/-1;">${translate("Bu hesapta karakter yok. Aşağıdan ilk karakterini oluşturabilirsin!")}</div>`;
     charCreateBox.classList.remove('hidden');
     return;
   }
@@ -384,8 +387,8 @@ function showCharacterStep(account) {
     card.innerHTML = `
       <div class="char-card-head"><span>${cls.icon} ${chr.name}</span><span>Lv.${chr.level || 1}</span></div>
       <div style="font-size:11.5px;color:#74c0fc;font-weight:700;">${cls.name} · ${cls.title}</div>
-      <div style="font-size:11px;color:var(--text-muted);">${chr.clanName ? `Klan: [${chr.clanName}]` : 'Klansız'}</div>
-      <button class="upgrade-btn" type="button" style="margin-top:4px;padding:6px 10px;font-size:12px;">Oyuna Gir</button>
+      <div style="font-size:11px;color:var(--text-muted);">${chr.clanName ? `${translate("Klan: [")}${chr.clanName}]` : translate('Klansız')}</div>
+      <button class="upgrade-btn" type="button" style="margin-top:4px;padding:6px 10px;font-size:12px;">${translate("Oyuna Gir")}</button>
     `;
     card.querySelector('button').addEventListener('click', () => enterGameWithCharacter(account, chr));
     charListEl.appendChild(card);
@@ -485,39 +488,39 @@ function renderSocialUI() {
   onlinePlayersList.innerHTML = '';
   const others = (networkSync.roster || []).filter((p) => p.clientId !== networkSync.clientId);
   if (others.length === 0) {
-    onlinePlayersList.innerHTML = `<div class="modal-sub" style="text-align:left;">Şu an başka tarayıcıda aktif oyuncu yok. İkinci tarayıcıdan bir hesapla oyuna gir!</div>`;
+    onlinePlayersList.innerHTML = `<div class="modal-sub" style="text-align:left;">${translate("Şu an başka tarayıcıda aktif oyuncu yok. İkinci tarayıcıdan bir hesapla oyuna gir!")}</div>`;
   } else {
     for (const p of others) {
       const cls = CLASSES[p.classId] || CLASSES.warrior;
       const row = document.createElement('div');
       row.className = 'social-row';
       const clanStr = p.clanName ? ` <span style="color:#fcd34d;">[${p.clanName}]</span>` : '';
-      const zoneStr = p.dungeonId && DUNGEONS[p.dungeonId] ? DUNGEONS[p.dungeonId].name : 'Açık Dünya';
+      const zoneStr = p.dungeonId && DUNGEONS[p.dungeonId] ? DUNGEONS[p.dungeonId].name : translate('Açık Dünya');
       row.innerHTML = `
         <div>
           <strong>${cls.icon} ${p.name}</strong>${clanStr}
           <div style="font-size:10.5px;color:var(--text-muted);">Lv.${p.level} ${cls.name} · ${zoneStr}</div>
         </div>
         <div class="social-row-actions">
-          <button class="shop-buy-btn btn-p-inv" type="button" style="margin:0;">Parti Davet</button>
-          <button class="shop-buy-btn btn-t-inv" type="button" style="margin:0;">🤝 Ticaret</button>
-          ${networkSync.clan ? `<button class="shop-buy-btn btn-c-inv" type="button" style="margin:0;">Klan Davet</button>` : ''}
-          <button class="shop-buy-btn btn-tp-peer" type="button" style="margin:0;">Yanına Git</button>
+          <button class="shop-buy-btn btn-p-inv" type="button" style="margin:0;">${translate("Parti Davet")}</button>
+          <button class="shop-buy-btn btn-t-inv" type="button" style="margin:0;">${translate("🤝 Ticaret")}</button>
+          ${networkSync.clan ? `<button class="shop-buy-btn btn-c-inv" type="button" style="margin:0;">${translate("Klan Davet")}</button>` : ''}
+          <button class="shop-buy-btn btn-tp-peer" type="button" style="margin:0;">${translate("Yanına Git")}</button>
         </div>
       `;
       row.querySelector('.btn-p-inv').addEventListener('click', () => {
         networkSync.inviteToParty(p.clientId);
-        showToast(`${p.name} oyuncusuna parti daveti gönderildi!`);
+        showToast(`${p.name} ${translate("oyuncusuna parti daveti gönderildi!")}`);
       });
       row.querySelector('.btn-t-inv').addEventListener('click', () => {
         networkSync.inviteToTrade(p.clientId);
-        showToast(`${p.name} oyuncusuna ticaret isteği gönderildi!`);
+        showToast(`${p.name} ${translate("oyuncusuna ticaret isteği gönderildi!")}`);
       });
       const cBtn = row.querySelector('.btn-c-inv');
       if (cBtn) {
         cBtn.addEventListener('click', () => {
           networkSync.inviteToClan(p.clientId);
-          showToast(`${p.name} oyuncusuna klan daveti gönderildi!`);
+          showToast(`${p.name} ${translate("oyuncusuna klan daveti gönderildi!")}`);
         });
       }
       row.querySelector('.btn-tp-peer').addEventListener('click', () => {
@@ -530,7 +533,7 @@ function renderSocialUI() {
         player.x = (p.x || 0) + 1.5;
         player.z = (p.z || 0) + 1.5;
         player.moveDest = null;
-        showToast(`${p.name} yanına ışınlandın!`);
+        showToast(translate("{name} yanına ışınlandın!", { name: p.name }));
       });
       onlinePlayersList.appendChild(row);
     }
@@ -539,7 +542,7 @@ function renderSocialUI() {
   // Party panel & HUD
   const party = networkSync.party;
   if (!party || !party.members || party.members.length === 0) {
-    partyDetailBox.innerHTML = `<div class="modal-sub" style="text-align:left;">Partide değilsin.</div>`;
+    partyDetailBox.innerHTML = `<div class="modal-sub" style="text-align:left;">${translate("Partide değilsin.")}</div>`;
     btnPartyLeave.classList.add('hidden');
     partyHudEl.classList.add('hidden');
   } else {
@@ -568,7 +571,7 @@ function renderSocialUI() {
   // Clan panel
   const clan = networkSync.clan;
   if (!clan) {
-    clanDetailBox.innerHTML = `<div class="modal-sub" style="text-align:left;">Henüz bir klanın yok.</div>`;
+    clanDetailBox.innerHTML = `<div class="modal-sub" style="text-align:left;">${translate("Henüz bir klanın yok.")}</div>`;
     clanCreateRow.classList.remove('hidden');
     btnClanLeave.classList.add('hidden');
   } else {
@@ -593,17 +596,17 @@ networkSync.onClanChange = () => {
 };
 networkSync.onPartyInviteReceived = (inv) => {
   pendingInvite = { kind: 'party', ...inv };
-  inviteTextEl.textContent = `🛡️ ${inv.fromName} (Lv.${inv.fromLevel}) seni PARTİ'ye davet ediyor!`;
+  inviteTextEl.textContent = `🛡️ ${inv.fromName} (Lv.${inv.fromLevel}${translate(") seni PARTİ'ye davet ediyor!")}`;
   inviteModal.classList.remove('hidden');
 };
 networkSync.onClanInviteReceived = (inv) => {
   pendingInvite = { kind: 'clan', ...inv };
-  inviteTextEl.textContent = `🏰 ${inv.fromName} seni [${inv.clanName}] KLANI'na davet ediyor!`;
+  inviteTextEl.textContent = `🏰 ${inv.fromName} ${translate("seni [")}${inv.clanName}${translate("] KLANI'na davet ediyor!")}`;
   inviteModal.classList.remove('hidden');
 };
 networkSync.onTradeInviteReceived = (inv) => {
   pendingInvite = { kind: 'trade', ...inv };
-  inviteTextEl.textContent = `🤝 ${inv.fromName} (Lv.${inv.fromLevel}) seninle TİCARET yapmak istiyor!`;
+  inviteTextEl.textContent = `🤝 ${inv.fromName} (Lv.${inv.fromLevel}${translate(") seninle TİCARET yapmak istiyor!")}`;
   inviteModal.classList.remove('hidden');
 };
 
@@ -646,8 +649,8 @@ function renderTradeModal() {
   const myOffer = amA ? tr.aOffer : tr.bOffer;
   const peerOffer = amA ? tr.bOffer : tr.aOffer;
   tradePeerNameEl.textContent = amA ? tr.bName : tr.aName;
-  tradeMyStatusEl.textContent = myOffer.confirmed ? '✅ Onaylandı' : '⏳ Bekliyor';
-  tradePeerStatusEl.textContent = peerOffer.confirmed ? '✅ Onaylandı' : '⏳ Bekliyor';
+  tradeMyStatusEl.textContent = myOffer.confirmed ? translate('✅ Onaylandı') : translate('⏳ Bekliyor');
+  tradePeerStatusEl.textContent = peerOffer.confirmed ? translate('✅ Onaylandı') : translate('⏳ Bekliyor');
   tradePeerGoldEl.textContent = `${peerOffer.gold || 0}`;
 
   tradeMyOfferList.innerHTML = '';
@@ -657,7 +660,7 @@ function renderTradeModal() {
     if (!tpl) continue;
     const row = document.createElement('div');
     row.className = 'social-row';
-    row.innerHTML = `<span>${tpl.icon} ${getItemDisplayName(it)} ${it.count > 1 ? `x${it.count}` : ''}</span><button class="hud-btn danger-btn" type="button" style="padding:2px 6px;">Çıkar</button>`;
+    row.innerHTML = `<span>${tpl.icon} ${getItemDisplayName(it)} ${it.count > 1 ? `x${it.count}` : ''}</span><button class="hud-btn danger-btn" type="button" style="padding:2px 6px;">${translate("Çıkar")}</button>`;
     row.querySelector('button').addEventListener('click', () => {
       myTradeOfferItems.splice(i, 1);
       networkSync.updateTradeOffer(tr.id, myTradeOfferItems, myTradeOfferGold);
@@ -684,7 +687,7 @@ function renderTradeModal() {
     const row = document.createElement('div');
     row.className = 'social-row';
     row.style.cursor = 'pointer';
-    row.innerHTML = `<span>${tpl.icon} ${getItemDisplayName(it)} ${it.count > 1 ? `x${it.count}` : ''}</span><span style="color:#74c0fc;font-size:11px;">+ Ekle</span>`;
+    row.innerHTML = `<span>${tpl.icon} ${getItemDisplayName(it)} ${it.count > 1 ? `x${it.count}` : ''}</span><span style="color:#74c0fc;font-size:11px;">${translate("+ Ekle")}</span>`;
     row.addEventListener('click', () => {
       if (myTradeOfferItems.length >= 12) return;
       myTradeOfferItems.push({ ...it });
@@ -718,7 +721,7 @@ networkSync.onTradeComplete = ({ give, receive }) => {
   myTradeOfferGold = 0;
   tradeModal.classList.add('hidden');
   soundFX.playPickup();
-  showToast('🤝 Ticaret başarıyla tamamlandı!');
+  showToast(translate('🤝 Ticaret başarıyla tamamlandı!'));
   saveGameNow();
 };
 
@@ -726,7 +729,7 @@ networkSync.onTradeCancelled = (msg) => {
   myTradeOfferItems = [];
   myTradeOfferGold = 0;
   tradeModal.classList.add('hidden');
-  showToast(msg?.reason || 'Ticaret iptal edildi.');
+  showToast(msg?.reason || translate('Ticaret iptal edildi.'));
 };
 
 document.getElementById('btn-trade-gold-set').addEventListener('click', () => {
@@ -785,7 +788,7 @@ function renderStallSetupUI() {
       const row = document.createElement('div');
       row.className = 'social-row';
       row.style.cursor = 'pointer';
-      row.innerHTML = `<span>${tpl.icon} ${getItemDisplayName(it)} ${it.count > 1 ? `x${it.count}` : ''}</span><span style="color:#ffd43b;font-size:11px;">+ Koy</span>`;
+      row.innerHTML = `<span>${tpl.icon} ${getItemDisplayName(it)} ${it.count > 1 ? `x${it.count}` : ''}</span><span style="color:#ffd43b;font-size:11px;">${translate("+ Koy")}</span>`;
       row.addEventListener('click', () => {
         if (myStallDraft.length >= 20) return;
         const price = Math.max(1, Math.floor(Number(stallPriceInput.value) || 100));
@@ -804,7 +807,7 @@ function renderStallSetupUI() {
     const row = document.createElement('div');
     row.className = 'social-row';
     row.innerHTML = `
-      <span>${tpl.icon} ${getItemDisplayName(entry.item)} · <strong class="gold-text">${entry.price} Altın</strong></span>
+      <span>${tpl.icon} ${getItemDisplayName(entry.item)} · <strong class="gold-text">${entry.price} ${translate("Altın")}</strong></span>
       ${!myStallIsOpen ? `<button class="hud-btn danger-btn" type="button" style="padding:2px 6px;">Sil</button>` : ''}
     `;
     const delBtn = row.querySelector('button');
@@ -820,14 +823,14 @@ function renderStallSetupUI() {
   stallOpenList.innerHTML = '';
   const allStalls = Array.from(networkSync.stalls.values()).map((s) => s.data);
   if (allStalls.length === 0) {
-    stallOpenList.innerHTML = `<div class="modal-sub" style="text-align:left;">Şu an şehirde açık pazar yok.</div>`;
+    stallOpenList.innerHTML = `<div class="modal-sub" style="text-align:left;">${translate("Şu an şehirde açık pazar yok.")}</div>`;
   } else {
     for (const st of allStalls) {
       const row = document.createElement('div');
       row.className = 'social-row';
       row.innerHTML = `
-        <div><strong>🏪 ${st.title}</strong><div style="font-size:10.5px;color:var(--text-muted);">${st.ownerName} · ${st.items.length} eşya</div></div>
-        <button class="shop-buy-btn" type="button" style="margin:0;">Pazara Bak</button>
+        <div><strong>🏪 ${st.title}</strong><div style="font-size:10.5px;color:var(--text-muted);">${st.ownerName} · ${st.items.length} ${translate("eşya")}</div></div>
+        <button class="shop-buy-btn" type="button" style="margin:0;">${translate("Pazara Bak")}</button>
       `;
       row.querySelector('button').addEventListener('click', () => openStallBrowseModal(st.ownerClientId));
       stallOpenList.appendChild(row);
@@ -841,7 +844,7 @@ function openStallBrowseModal(ownerClientId) {
   const st = entry.data;
   currentBrowseOwnerId = ownerClientId;
   stallBrowseTitle.textContent = `🏪 ${st.title}`;
-  stallBrowseOwner.textContent = `Satıcı: ${st.ownerName} · ${st.items.length} eşya`;
+  stallBrowseOwner.textContent = `${translate("Satıcı:")} ${st.ownerName} · ${st.items.length} ${translate("eşya")}`;
   stallBrowseItems.innerHTML = '';
 
   for (const listing of st.items) {
@@ -852,15 +855,15 @@ function openStallBrowseModal(ownerClientId) {
     card.className = 'shop-card';
     card.innerHTML = `
       <div class="shop-card-top ${tpl.rare ? 'rare-text' : ''}"><span>${tpl.icon}</span><span>${getItemDisplayName(it)} ${it.count > 1 ? `x${it.count}` : ''}</span></div>
-      <div class="shop-card-stats">Fiyat: <strong class="gold-text">${listing.price} Altın</strong></div>
-      <button class="shop-buy-btn" type="button">Satın Al (${listing.price} Altın)</button>
+      <div class="shop-card-stats">${translate("Fiyat:")} <strong class="gold-text">${listing.price} ${translate("Altın")}</strong></div>
+      <button class="shop-buy-btn" type="button">${translate("Satın Al (")}${listing.price} ${translate("Altın)")}</button>
     `;
     card.addEventListener('mouseenter', (e) => showItemTooltip(it, e, false));
     card.addEventListener('mousemove', moveItemTooltip);
     card.addEventListener('mouseleave', hideItemTooltip);
     card.querySelector('button').addEventListener('click', () => {
       if (inventory.gold < listing.price) {
-        showToast(`Yetersiz Altın! (${listing.price} Altın gerekir)`);
+        showToast(`${translate("Yetersiz Altın! (")}${listing.price} ${translate("Altın gerekir)")}`);
         return;
       }
       networkSync.buyFromStall(ownerClientId, listing.listingId);
@@ -872,11 +875,11 @@ function openStallBrowseModal(ownerClientId) {
 
 btnStallOpen.addEventListener('click', () => {
   if (player.inDungeon || !isInsideSafeZone(player.x, player.z)) {
-    showToast('Pazar sadece Güvenli Şehir içinde kurulabilir!');
+    showToast(translate('Pazar sadece Güvenli Şehir içinde kurulabilir!'));
     return;
   }
   if (myStallDraft.length === 0) {
-    showToast('Pazara en az 1 eşya eklemelisin!');
+    showToast(translate('Pazara en az 1 eşya eklemelisin!'));
     return;
   }
   // Remove listed items from bag while on stall
@@ -884,10 +887,10 @@ btnStallOpen.addEventListener('click', () => {
     inventory.removeItemByUid(entry.item.uid, entry.item.count || 1);
   }
   myStallIsOpen = true;
-  const title = stallTitleInput.value.trim() || `${activeCharacter?.name || 'Oyuncu'} Pazarı`;
+  const title = stallTitleInput.value.trim() || `${activeCharacter?.name || translate('Oyuncu')} ${translate("Pazarı")}`;
   networkSync.openStall(title, myStallDraft);
   renderStallSetupUI();
-  showToast(`🏪 Pazarın şehirde açıldı: ${title}`);
+  showToast(`${translate("🏪 Pazarın şehirde açıldı:")} ${title}`);
   saveGameNow();
 });
 
@@ -911,7 +914,7 @@ networkSync.onStallBought = ({ item, price, sellerName }) => {
   inventory.addItem(item.templateId, item.level || 0, item.count || 1, true);
   inventory.notify();
   soundFX.playPickup();
-  showToast(`${sellerName} pazarından ${getItemDisplayName(item)} aldın! (-${price} Altın)`);
+  showToast(translate("{sellerName} pazarından {item} aldın! (-{price} Altın)", { sellerName, item: getItemDisplayName(item), price }));
   saveGameNow();
 };
 networkSync.onStallSold = ({ listingId, item, price, buyerName }) => {
@@ -921,7 +924,7 @@ networkSync.onStallSold = ({ listingId, item, price, buyerName }) => {
   inventory.notify();
   renderStallSetupUI();
   soundFX.playPickup();
-  showToast(`💰 ${buyerName} pazarından ${getItemDisplayName(item)} aldı! (+${price} Altın)`);
+  showToast(translate("💰 {buyerName} pazarından {item} aldı! (+{price} Altın)", { buyerName, item: getItemDisplayName(item), price }));
   saveGameNow();
 };
 networkSync.onStallRefund = (items) => {
@@ -932,7 +935,7 @@ networkSync.onStallRefund = (items) => {
   myStallIsOpen = false;
   myStallDraft = [];
   renderStallSetupUI();
-  showToast('Pazar kapatıldı, satılmayan eşyalar çantana iade edildi.');
+  showToast(translate('Pazar kapatıldı, satılmayan eşyalar çantana iade edildi.'));
   saveGameNow();
 };
 
@@ -950,7 +953,7 @@ btnClanLeave.addEventListener('click', () => networkSync.leaveClan());
 document.getElementById('btn-clan-create').addEventListener('click', () => {
   const name = clanNameInput.value.trim();
   if (name.length < 2) {
-    showToast('Klan adı en az 2 karakter olmalı.');
+    showToast(translate('Klan adı en az 2 karakter olmalı.'));
     return;
   }
   networkSync.createClan(name);
@@ -965,7 +968,7 @@ const chatChannelEl = document.getElementById('chat-channel');
 networkSync.onChatMessage = (msg) => {
   const row = document.createElement('div');
   row.className = `chat-msg ${msg.channel}`;
-  const prefix = msg.channel === 'party' ? '[Parti]' : msg.channel === 'clan' ? '[Klan]' : '[Genel]';
+  const prefix = msg.channel === 'party' ? translate('[Parti]') : msg.channel === 'clan' ? translate('[Klan]') : translate('[Genel]');
   const clanTag = msg.clanName ? `[${msg.clanName}] ` : '';
   row.textContent = `${prefix} ${clanTag}${msg.senderName}: ${msg.text}`;
   chatLogEl.appendChild(row);
@@ -1032,12 +1035,12 @@ function createNpcLabel(text, extraClass = '') {
   overlayEl.appendChild(el);
   return el;
 }
-const bsLabelEl = createNpcLabel('Demirci (Tıkla / E)');
-const itemShopLabelEl = createNpcLabel('Item Satıcısı (Tıkla / E)', 'item-shop');
-const armorShopLabelEl = createNpcLabel('Zırh Satıcısı (Tıkla / E)', 'armor-shop');
-const dgNpcLabelEl = createNpcLabel('🌀 Zindan Bekçisi (Tıkla / E)', 'portal');
-const portalEnterLabelEl = createNpcLabel('🌀 Zindan Kapısı (Tıkla / E)', 'portal');
-const portalExitLabelEl = createNpcLabel('🌀 Şehre Dön (Tıkla / E)', 'portal');
+const bsLabelEl = createNpcLabel(translate('Demirci (Tıkla / E)'));
+const itemShopLabelEl = createNpcLabel(translate('Item Satıcısı (Tıkla / E)'), 'item-shop');
+const armorShopLabelEl = createNpcLabel(translate('Zırh Satıcısı (Tıkla / E)'), 'armor-shop');
+const dgNpcLabelEl = createNpcLabel(translate('🌀 Zindan Bekçisi (Tıkla / E)'), 'portal');
+const portalEnterLabelEl = createNpcLabel(translate('🌀 Zindan Kapısı (Tıkla / E)'), 'portal');
+const portalExitLabelEl = createNpcLabel(translate('🌀 Şehre Dön (Tıkla / E)'), 'portal');
 
 // Enemy overhead mini HP bars
 const enemyHpBars = new Map();
@@ -1094,7 +1097,7 @@ function renderQuickBar() {
       const spec = SKILLS[id];
       if (!spec) return;
       btn.dataset.skill = id;
-      btn.title = `${spec.name}: ${spec.desc} (${idx + 1}) · Sürükle & Sırala`;
+      btn.title = `${spec.name}: ${spec.desc} (${idx + 1}${translate(") · Sürükle & Sırala")}`;
       btn.innerHTML = `
         <span class="skill-key">${idx + 1}</span>
         <span class="skill-icon">${spec.icon}</span>
@@ -1106,11 +1109,11 @@ function renderQuickBar() {
       const tpl = ITEM_TEMPLATES[id];
       const count = inventory.getItemCount(id);
       btn.dataset.pot = id;
-      btn.title = `${tpl.name} (${idx + 1}) · Sürükle & Sırala`;
+      btn.title = `${tpl.name} (${idx + 1}${translate(") · Sürükle & Sırala")}`;
       btn.innerHTML = `
         <span class="skill-key">${idx + 1}</span>
         <span class="skill-icon">${tpl.icon}</span>
-        <span class="skill-name">${id === 'hp_potion' ? 'Can Potu' : 'Mana Potu'}</span>
+        <span class="skill-name">${id === 'hp_potion' ? translate('Can Potu') : translate('Mana Potu')}</span>
         <span class="skill-cost">${count}</span>
       `;
     }
@@ -1165,34 +1168,34 @@ function buildTooltipCardHtml(item, equippedRef, isRefCard = false) {
 
   let bodyHtml = '';
   if (tpl.weaponClass) {
-    const clsName = tpl.weaponClass === 'ninja' ? 'Ninja' : tpl.weaponClass === 'mage' ? 'Mage' : 'Savaşçı';
+    const clsName = tpl.weaponClass === 'ninja' ? 'Ninja' : tpl.weaponClass === 'mage' ? translate('Mage') : translate('Savaşçı');
     const clsOk = player.classId === tpl.weaponClass;
-    bodyHtml += `<div class="tt-req ${clsOk ? 'ok' : 'bad'}">Sınıf: ${clsName}</div>`;
+    bodyHtml += `<div class="tt-req ${clsOk ? 'ok' : 'bad'}">${translate("Sınıf:")} ${clsName}</div>`;
   }
   if (tpl.upgradeable || tpl.slot === 'mount' || tpl.slot === 'consumable') {
     if (tpl.slot === 'consumable') {
-      if (tpl.healHp) bodyHtml += `<div class="tt-stat-row"><span>Can Yenileme</span><span>+${tpl.healHp}</span></div>`;
-      if (tpl.healMp) bodyHtml += `<div class="tt-stat-row"><span>Mana Yenileme</span><span>+${tpl.healMp}</span></div>`;
+      if (tpl.healHp) bodyHtml += `<div class="tt-stat-row"><span>${translate("Can Yenileme")}</span><span>+${tpl.healHp}</span></div>`;
+      if (tpl.healMp) bodyHtml += `<div class="tt-stat-row"><span>${translate("Mana Yenileme")}</span><span>+${tpl.healMp}</span></div>`;
     } else {
-      bodyHtml += formatStatDiff('Saldırı', st.atk, isRefCard ? st.atk : refSt.atk);
-      bodyHtml += formatStatDiff('Defans', st.def, isRefCard ? st.def : refSt.def);
-      bodyHtml += formatStatDiff('Can', st.hp, isRefCard ? st.hp : refSt.hp);
+      bodyHtml += formatStatDiff(translate('Saldırı'), st.atk, isRefCard ? st.atk : refSt.atk);
+      bodyHtml += formatStatDiff(translate('Defans'), st.def, isRefCard ? st.def : refSt.def);
+      bodyHtml += formatStatDiff(translate('Can'), st.hp, isRefCard ? st.hp : refSt.hp);
       if (st.speed || refSt.speed) {
-        bodyHtml += formatStatDiff('Hız', Number(st.speed.toFixed(1)), Number((isRefCard ? st.speed : refSt.speed).toFixed(1)));
+        bodyHtml += formatStatDiff(translate('Hız'), Number(st.speed.toFixed(1)), Number((isRefCard ? st.speed : refSt.speed).toFixed(1)));
       }
-      if (tpl.twoHanded) bodyHtml += `<div class="tt-stat-row"><span>Tür</span><span class="rare-text">Çift Elli</span></div>`;
+      if (tpl.twoHanded) bodyHtml += `<div class="tt-stat-row"><span>${translate("Tür")}</span><span class="rare-text">${translate("Çift Elli")}</span></div>`;
     }
   } else {
-    bodyHtml += `<div class="tt-stat-row"><span>Tür</span><span>Malzeme</span></div>`;
+    bodyHtml += `<div class="tt-stat-row"><span>${translate("Tür")}</span><span>${translate("Malzeme")}</span></div>`;
   }
 
   return `
     <div class="tt-card ${isRefCard ? 'equipped-ref' : ''}">
-      ${isRefCard ? '<div class="tt-tag">Kuşanılı Eşya</div>' : ''}
+      ${isRefCard ? `<div class="tt-tag">${translate("Kuşanılı Eşya")}</div>` : ''}
       <div class="tt-title ${titleCls}">${tpl.icon} ${getItemDisplayName(item)}</div>
-      <div class="tt-req ${meetsLvl ? 'ok' : 'bad'}">Gereken Seviye: Lv.${reqLvl}</div>
+      <div class="tt-req ${meetsLvl ? 'ok' : 'bad'}">${translate("Gereken Seviye: Lv.")}${reqLvl}</div>
       ${bodyHtml}
-      <div class="tt-stat-row" style="margin-top:4px;color:#ffd43b;"><span>Satış Değeri</span><span>${inventory.getSellPrice(item, false)} Altın</span></div>
+      <div class="tt-stat-row" style="margin-top:4px;color:#ffd43b;"><span>${translate("Satış Değeri")}</span><span>${inventory.getSellPrice(item, false)} ${translate("Altın")}</span></div>
     </div>
   `;
 }
@@ -1353,7 +1356,7 @@ function toggleAutoLoot() {
   const next = !lootSystem.autoLootEnabled;
   lootSystem.setAutoLoot(next);
   slotAutoLoot.classList.toggle('active-buff', next);
-  showToast(next ? 'Oto Kutu Toplama: AÇIK' : 'Oto Kutu Toplama: KAPALI');
+  showToast(next ? translate('Oto Kutu Toplama: AÇIK') : translate('Oto Kutu Toplama: KAPALI'));
   saveGameNow();
 }
 
@@ -1481,7 +1484,7 @@ document.getElementById('btn-reset-save').addEventListener('click', async () => 
     inventory.resetToStarter(false, player.classId);
     quests.reset();
     await AccountService.saveCharacterProgress(activeAccount.username, activeCharacter.charId, buildSavePayload());
-    showToast('Karakter Lv.1 olarak sıfırlandı!');
+    showToast(translate('Karakter Lv.1 olarak sıfırlandı!'));
   } else {
     window.location.reload();
   }
@@ -1490,7 +1493,7 @@ document.getElementById('btn-reset-save').addEventListener('click', async () => 
 const btnSound = document.getElementById('btn-sound');
 btnSound.addEventListener('click', () => {
   const on = soundFX.toggle();
-  btnSound.textContent = on ? 'Ses: Açık' : 'Ses: Kapalı';
+  btnSound.textContent = on ? translate('Ses: Açık') : translate('Ses: Kapalı');
 });
 
 btnReviveHere.addEventListener('click', () => {
@@ -1543,9 +1546,9 @@ function renderDungeonSelector() {
     card.innerHTML = `
       <div class="dungeon-card-info">
         <span class="dungeon-card-title">${d.name} <span style="color:${unlocked ? '#69db7c' : '#ff6b6b'}">(Lv.${d.reqLevel}+)</span></span>
-        <span class="dungeon-card-sub">Son Boss: ${d.bossName} · Koridorlu Zindan</span>
+        <span class="dungeon-card-sub">${translate("Son Boss:")} ${d.bossName} ${translate("· Koridorlu Zindan")}</span>
       </div>
-      <button class="upgrade-btn" type="button" ${unlocked ? '' : 'disabled'}>${unlocked ? 'Zindana Gir' : `Lv.${d.reqLevel} Gerekir`}</button>
+      <button class="upgrade-btn" type="button" ${unlocked ? '' : 'disabled'}>${unlocked ? translate('Zindana Gir') : `Lv.${d.reqLevel} Gerekir`}</button>
     `;
     card.querySelector('button').addEventListener('click', () => {
       if (player.enterDungeon(d.id)) {
@@ -1609,7 +1612,7 @@ function renderQuestUI() {
   const visible = quests.getVisibleQuests();
   questListEl.innerHTML = '';
   if (visible.length === 0) {
-    questListEl.innerHTML = '<div class="quest-item"><div class="quest-desc">Tüm görevler tamamlandı!</div></div>';
+    questListEl.innerHTML = `<div class="quest-item"><div class="quest-desc">${translate("Tüm görevler tamamlandı!")}</div></div>`;
     return;
   }
   for (const q of visible) {
@@ -1626,7 +1629,7 @@ function renderQuestUI() {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'quest-claim-btn';
-      btn.textContent = `Ödülü Al (+${q.rewards.gold} Altın, +${q.rewards.xp || 0} XP)`;
+      btn.textContent = `${translate("Ödülü Al (+")}${q.rewards.gold} ${translate("Altın, +")}${q.rewards.xp || 0} XP)`;
       btn.addEventListener('click', () => {
         soundFX.playUpgradeSuccess();
         quests.claimReward(q.id, inventory, player);
@@ -1688,7 +1691,7 @@ function renderInventoryUI() {
     } else {
       slotEl.innerHTML = `
         <span class="slot-icon" style="opacity:0.4">${slotDef.icon}</span>
-        <span class="slot-label">${locked2h ? 'Çift El' : slotDef.label}</span>
+        <span class="slot-label">${locked2h ? translate('Çift El') : slotDef.label}</span>
       `;
     }
 
@@ -1786,7 +1789,7 @@ function renderInventoryUI() {
 }
 
 function updateBulkSellUI() {
-  btnBulkMode.textContent = bulkSellMode ? '📦 Toplu Satış Seçimi: AÇIK' : '📦 Toplu Satış Seçimi: Kapalı';
+  btnBulkMode.textContent = bulkSellMode ? translate('📦 Toplu Satış Seçimi: AÇIK') : translate('📦 Toplu Satış Seçimi: Kapalı');
   btnBulkMode.classList.toggle('active', bulkSellMode);
 
   let total = 0;
@@ -1798,7 +1801,7 @@ function updateBulkSellUI() {
       validCount++;
     }
   }
-  bulkSellSummary.textContent = `Seçili: ${validCount} eşya (+${total} Altın)`;
+  bulkSellSummary.textContent = `${translate("Seçili:")} ${validCount} ${translate("eşya (+")}${total} ${translate("Altın)")}`;
   btnBulkSellExec.disabled = validCount === 0;
 }
 
@@ -1828,7 +1831,7 @@ btnBulkSellExec.addEventListener('click', () => {
   bulkSellUids.clear();
   if (res.count > 0) {
     soundFX.playPickup();
-    showToast(`${res.count} eşya toplu satıldı! (+${res.totalEarned} Altın)`);
+    showToast(`${res.count} ${translate("eşya toplu satıldı! (+")}${res.totalEarned} ${translate("Altın)")}`);
     saveGameNow();
   }
   renderInventoryUI();
@@ -1848,7 +1851,7 @@ bsDropZone.addEventListener('drop', (e) => {
   if (!data || !data.uid) return;
   const found = inventory.findItemByUid(data.uid);
   if (!found || !ITEM_TEMPLATES[found.item.templateId]?.upgradeable) {
-    showToast('Bu eşya Demirci tarafından yükseltilemez!');
+    showToast(translate('Bu eşya Demirci tarafından yükseltilemez!'));
     return;
   }
   selectedUpgradeUid = data.uid;
@@ -1870,7 +1873,7 @@ function renderBlacksmithUI() {
     row.type = 'button';
     row.className = `bs-sword-row ${it.uid === selectedUpgradeUid ? 'selected' : ''}`;
     row.innerHTML = `
-      <span class="${tpl.mythic ? 'mythic-text' : tpl.rare ? 'rare-text' : ''}">${tpl.icon} ${getItemDisplayName(it)}${entry.equipped ? ' (Kuşanılı)' : ''}</span>
+      <span class="${tpl.mythic ? 'mythic-text' : tpl.rare ? 'rare-text' : ''}">${tpl.icon} ${getItemDisplayName(it)}${entry.equipped ? ' ' + translate('(Kuşanılı)') : ''}</span>
       <span>+${it.level}</span>
     `;
     row.addEventListener('click', () => {
@@ -1885,7 +1888,7 @@ function renderBlacksmithUI() {
   const item = found?.item;
   const tpl = item ? ITEM_TEMPLATES[item.templateId] : null;
   if (!item || !tpl?.upgradeable) {
-    bsPreview.innerHTML = '<p class="bs-empty">Envanterden eşya sürükle veya soldan seç.</p>';
+    bsPreview.innerHTML = `<p class="bs-empty">${translate("Envanterden eşya sürükle veya soldan seç.")}</p>`;
     bsUpgradeBtn.disabled = true;
     bsEvolveBtn.classList.add('hidden');
     return;
@@ -1898,18 +1901,18 @@ function renderBlacksmithUI() {
         inventory.getEssenceCount() >= EVOLUTION_COST.essenceCost &&
         inventory.gold >= EVOLUTION_COST.goldCost;
       bsPreview.innerHTML = `
-        <div class="bs-stat-row"><span>Seçili Eşya:</span><strong>${getItemDisplayName(item)}</strong></div>
-        <div class="bs-stat-row"><span>Dönüşüm Hedefi:</span><strong class="mythic-text">+0 ${evoTpl.name}</strong></div>
-        <div class="bs-stat-row"><span>Gereken Öz:</span><strong class="rare-text">${EVOLUTION_COST.essenceCost}x Karanlık Öz (Var: ${inventory.getEssenceCount()})</strong></div>
-        <div class="bs-stat-row"><span>Gereken Altın:</span><strong class="gold-text">${EVOLUTION_COST.goldCost} Altın</strong></div>
+        <div class="bs-stat-row"><span>${translate("Seçili Eşya:")}</span><strong>${getItemDisplayName(item)}</strong></div>
+        <div class="bs-stat-row"><span>${translate("Dönüşüm Hedefi:")}</span><strong class="mythic-text">+0 ${evoTpl.name}</strong></div>
+        <div class="bs-stat-row"><span>${translate("Gereken Öz:")}</span><strong class="rare-text">${EVOLUTION_COST.essenceCost}${translate("x Karanlık Öz (Var:")} ${inventory.getEssenceCount()})</strong></div>
+        <div class="bs-stat-row"><span>${translate("Gereken Altın:")}</span><strong class="gold-text">${EVOLUTION_COST.goldCost} ${translate("Altın")}</strong></div>
       `;
       bsUpgradeBtn.disabled = true;
       bsEvolveBtn.classList.remove('hidden');
       bsEvolveBtn.disabled = !canEvolve;
     } else {
       bsPreview.innerHTML = `
-        <div class="bs-stat-row"><span>Seçili Eşya:</span><strong class="mythic-text">${getItemDisplayName(item)}</strong></div>
-        <p class="bs-empty" style="color:#ffd54a;margin-top:8px;">Maksimum +9 Epik seviyeye ulaştı!</p>
+        <div class="bs-stat-row"><span>${translate("Seçili Eşya:")}</span><strong class="mythic-text">${getItemDisplayName(item)}</strong></div>
+        <p class="bs-empty" style="color:#ffd54a;margin-top:8px;">${translate("Maksimum +9 Epik seviyeye ulaştı!")}</p>
       `;
       bsUpgradeBtn.disabled = true;
       bsEvolveBtn.classList.add('hidden');
@@ -1922,10 +1925,10 @@ function renderBlacksmithUI() {
   const canAfford = inventory.getScrollCount() >= spec.scrollCost && inventory.gold >= spec.goldCost;
 
   bsPreview.innerHTML = `
-    <div class="bs-stat-row"><span>Hedef Seviye:</span><strong>${getItemDisplayName(item)} → +${spec.targetLevel}</strong></div>
-    <div class="bs-stat-row"><span>Başarı Oranı:</span><strong style="color:${spec.successRate === 1 ? '#72f29c' : spec.successRate === 0.7 ? '#ffd257' : '#ff7b7b'}">%${Math.round(spec.successRate * 100)}</strong></div>
-    <div class="bs-stat-row"><span>Gereken Kağıt:</span><strong class="scroll-text">1x Basma Kağıdı (Var: ${inventory.getScrollCount()})</strong></div>
-    <div class="bs-stat-row"><span>Gereken Altın:</span><strong class="gold-text">${spec.goldCost} Altın</strong></div>
+    <div class="bs-stat-row"><span>${translate("Hedef Seviye:")}</span><strong>${getItemDisplayName(item)} → +${spec.targetLevel}</strong></div>
+    <div class="bs-stat-row"><span>${translate("Başarı Oranı:")}</span><strong style="color:${spec.successRate === 1 ? '#72f29c' : spec.successRate === 0.7 ? '#ffd257' : '#ff7b7b'}">%${Math.round(spec.successRate * 100)}</strong></div>
+    <div class="bs-stat-row"><span>${translate("Gereken Kağıt:")}</span><strong class="scroll-text">${translate("1x Basma Kağıdı (Var:")} ${inventory.getScrollCount()})</strong></div>
+    <div class="bs-stat-row"><span>${translate("Gereken Altın:")}</span><strong class="gold-text">${spec.goldCost} ${translate("Altın")}</strong></div>
   `;
 
   bsUpgradeBtn.disabled = !canAfford;
@@ -1943,16 +1946,16 @@ bsUpgradeBtn.addEventListener('click', () => {
   if (res.success) {
     soundFX.playUpgradeSuccess();
     bsResultBanner.classList.add('success');
-    bsResultBanner.textContent = `Başarılı! ${getItemDisplayName(res.item)} (+${res.newLevel}) oldu!`;
+    bsResultBanner.textContent = translate("Başarılı! {item} (+{level}) oldu!", { item: getItemDisplayName(res.item), level: res.newLevel });
     if (res.newLevel >= 4) quests.recordEvent('upgrade_4');
     if (res.newLevel >= 7) {
       quests.recordEvent('upgrade_7');
-      showToast(`Harika! ${getItemDisplayName(res.item)} ışık saçmaya başladı!`);
+      showToast(`${translate("Harika!")} ${getItemDisplayName(res.item)} ${translate("ışık saçmaya başladı!")}`);
     }
   } else {
     soundFX.playUpgradeFail();
     bsResultBanner.classList.add('fail');
-    bsResultBanner.textContent = `Başarısız! +${res.oldLevel} → +${res.newLevel} seviyesine düştü.`;
+    bsResultBanner.textContent = translate("Başarısız! +{from} → +{to} seviyesine düştü.", { from: res.oldLevel, to: res.newLevel });
   }
   saveGameNow();
   renderBlacksmithUI();
@@ -1968,8 +1971,8 @@ bsEvolveBtn.addEventListener('click', () => {
   soundFX.playUpgradeSuccess();
   bsResultBanner.classList.remove('hidden', 'success', 'fail');
   bsResultBanner.classList.add('success');
-  bsResultBanner.textContent = `EPİK DÖNÜŞÜM! ${res.oldName} → ${res.newName}!`;
-  showToast(`Tebrikler! ${res.newName} elde edildi!`);
+  bsResultBanner.textContent = `${translate("EPİK DÖNÜŞÜM!")} ${res.oldName} → ${res.newName}!`;
+  showToast(`${translate("Tebrikler!")} ${res.newName} ${translate("elde edildi!")}`);
   saveGameNow();
   renderBlacksmithUI();
 });
@@ -1988,7 +1991,7 @@ shopSellZone.addEventListener('drop', (e) => {
   const res = inventory.sellItem(data.uid);
   if (res.ok) {
     soundFX.playPickup();
-    showToast(`${res.name} satıldı! (+${res.earned} Altın)`);
+    showToast(`${res.name} ${translate("satıldı! (+")}${res.earned} ${translate("Altın)")}`);
     saveGameNow();
   }
 });
@@ -1998,7 +2001,7 @@ function renderShopUI() {
   if (!currentShopType) return;
 
   const isArmor = currentShopType === 'armor_shop';
-  shopTitle.textContent = isArmor ? 'Zırh Satıcısı' : 'Item Satıcısı';
+  shopTitle.textContent = isArmor ? translate('Zırh Satıcısı') : translate('Item Satıcısı');
   const stock = isArmor ? ARMOR_SHOP_STOCK : ITEM_SHOP_STOCK;
 
   shopGrid.innerHTML = '';
@@ -2009,10 +2012,10 @@ function renderShopUI() {
     if (tpl.baseAtk) statsParts.push(`+${tpl.baseAtk} ATK`);
     if (tpl.baseDef) statsParts.push(`+${tpl.baseDef} DEF`);
     if (tpl.baseHp) statsParts.push(`+${tpl.baseHp} HP`);
-    if (tpl.baseSpeed) statsParts.push(`+${tpl.baseSpeed} Hız`);
-    if (tpl.healHp) statsParts.push(`+${tpl.healHp} Can`);
+    if (tpl.baseSpeed) statsParts.push(`+${tpl.baseSpeed} ${translate("Hız")}`);
+    if (tpl.healHp) statsParts.push(`+${tpl.healHp} ${translate("Can")}`);
     if (tpl.healMp) statsParts.push(`+${tpl.healMp} Mana`);
-    if (tpl.twoHanded) statsParts.push('Çift El');
+    if (tpl.twoHanded) statsParts.push(translate('Çift El'));
 
     const card = document.createElement('div');
     card.className = 'shop-card';
@@ -2025,11 +2028,11 @@ function renderShopUI() {
           <button class="shop-buy-btn" data-qty="100" type="button" style="flex:1;min-width:64px;">x100 (${tpl.buyPrice * 100})</button>
         </div>
       `
-      : `<button class="shop-buy-btn" data-qty="1" type="button">Satın Al (${tpl.buyPrice} Altın)</button>`;
+      : `<button class="shop-buy-btn" data-qty="1" type="button">${translate("Satın Al (")}${tpl.buyPrice} ${translate("Altın)")}</button>`;
 
     card.innerHTML = `
       <div class="shop-card-top ${tpl.rare ? 'rare-text' : ''}"><span>${tpl.icon}</span><span>${tpl.upgradeable ? `+0 ${tpl.name}` : tpl.name}</span></div>
-      <div class="shop-card-stats">Lv.${tpl.reqLevel || 1} · ${statsParts.join(' · ') || 'Malzeme'}</div>
+      <div class="shop-card-stats">Lv.${tpl.reqLevel || 1} · ${statsParts.join(' · ') || translate('Malzeme')}</div>
       ${buyControlsHtml}
     `;
     const fakeItem = { uid: 'shop-preview', templateId: tplId, level: 0, count: 1 };
@@ -2042,7 +2045,7 @@ function renderShopUI() {
         const res = inventory.buyItem(tplId, qty);
         if (res.ok) {
           soundFX.playPickup();
-          showToast(`${res.name} satın alındı! (-${res.cost} Altın)`);
+          showToast(`${res.name} ${translate("satın alındı! (-")}${res.cost} ${translate("Altın)")}`);
           saveGameNow();
         } else {
           showToast(res.reason);
@@ -2142,18 +2145,18 @@ function updateHUD(dt) {
   if (player.dead && deathWaitRemaining > 0) {
     deathWaitRemaining = Math.max(0, deathWaitRemaining - dt);
     if (deathWaitRemaining <= 0) {
-      deathCountdownEl.textContent = 'Hazır! Doğuş noktanı seç:';
+      deathCountdownEl.textContent = translate('Hazır! Doğuş noktanı seç:');
       btnReviveHere.disabled = false;
       btnReviveTown.disabled = false;
     } else {
-      deathCountdownEl.textContent = `Yeniden doğmak için bekle: ${deathWaitRemaining.toFixed(1)}s`;
+      deathCountdownEl.textContent = `${translate("Yeniden doğmak için bekle:")} ${deathWaitRemaining.toFixed(1)}s`;
     }
   }
 
   const dynLevelEl = document.getElementById('player-level-badge');
   if (dynLevelEl) dynLevelEl.textContent = `Lv.${player.level}`;
   const eq = inventory.getEquippedWeapon();
-  weaponLabel.textContent = eq ? getItemDisplayName(eq) : 'Silahsız';
+  weaponLabel.textContent = eq ? getItemDisplayName(eq) : translate('Silahsız');
 
   const maxHp = player.getMaxHp();
   hpFill.style.width = `${(player.hp / maxHp) * 100}%`;
@@ -2176,14 +2179,14 @@ function updateHUD(dt) {
   zoneBadge.textContent = player.inDungeon
     ? `Zindan: ${DUNGEONS[player.currentDungeonId].name}`
     : inSafe
-      ? 'Güvenli Şehir'
+      ? translate('Güvenli Şehir')
       : player.x >= 126
-        ? 'Karanlık Zirve (Lv.58-75)'
+        ? translate('Karanlık Zirve (Lv.58-75)')
         : player.x >= 84
-          ? 'Buzul Geçidi (Lv.40-56)'
+          ? translate('Buzul Geçidi (Lv.40-56)')
           : player.x >= 40
-            ? 'Ork Vadisi (Lv.20-38)'
-            : 'Yakın Çayır (Lv.1-18)';
+            ? translate('Ork Vadisi (Lv.20-38)')
+            : translate('Yakın Çayır (Lv.1-18)');
   zoneBadge.className = `zone-badge ${inSafe ? 'safe' : 'farm'}`;
 
   document.getElementById('slot-mount').classList.toggle('active-buff', player.mounted);
@@ -2192,7 +2195,7 @@ function updateHUD(dt) {
     const t = player.targetEnemy;
     targetCard.classList.remove('hidden');
     targetNameEl.textContent = t.name;
-    targetTagEl.textContent = t.type === 'metin' ? 'Metin Taşı' : t.stunTimer > 0 ? 'SERSEMLEMİŞ' : t.spec?.isBoss ? 'BOSS' : 'Canavar';
+    targetTagEl.textContent = t.type === 'metin' ? translate('Metin Taşı') : t.stunTimer > 0 ? translate('SERSEMLEMİŞ') : t.spec?.isBoss ? translate('BOSS') : translate('Canavar');
     targetHpFill.style.width = `${(t.hp / t.maxHp) * 100}%`;
     targetHpText.textContent = `${Math.ceil(t.hp)} / ${t.maxHp}`;
   } else {
@@ -2217,25 +2220,25 @@ function updateHUD(dt) {
 
   const buffs = [];
   if (player.auraTimer > 0) {
-    buffs.push(`<div class="buff-pill">💠 Hava Kılıcı (+%40 ATK): ${player.auraTimer.toFixed(1)}s</div>`);
+    buffs.push(`<div class="buff-pill">${translate("💠 Hava Kılıcı (+%40 ATK):")} ${player.auraTimer.toFixed(1)}s</div>`);
   }
   if (player.stealthTimer > 0) {
-    buffs.push(`<div class="buff-pill">🥷 Kamuflaj (Görünmez): ${player.stealthTimer.toFixed(1)}s</div>`);
+    buffs.push(`<div class="buff-pill">${translate("🥷 Kamuflaj (Görünmez):")} ${player.stealthTimer.toFixed(1)}s</div>`);
   }
   if (player.shadowStepTimer > 0) {
-    buffs.push(`<div class="buff-pill">💨 Hafif Adım (+Hız & Can Yenileme): ${player.shadowStepTimer.toFixed(1)}s</div>`);
+    buffs.push(`<div class="buff-pill">${translate("💨 Hafif Adım (+Hız & Can Yenileme):")} ${player.shadowStepTimer.toFixed(1)}s</div>`);
   }
   if (player.arcaneShieldTimer > 0) {
-    buffs.push(`<div class="buff-pill">🛡️ Büyü Kalkanı (-%35 Hasar): ${player.arcaneShieldTimer.toFixed(1)}s</div>`);
+    buffs.push(`<div class="buff-pill">${translate("🛡️ Büyü Kalkanı (-%35 Hasar):")} ${player.arcaneShieldTimer.toFixed(1)}s</div>`);
   }
   if (networkSync.clan?.name) {
     buffs.push(`<div class="buff-pill">🏰 [${networkSync.clan.name}]</div>`);
   }
   if (player.mounted) {
-    buffs.push(`<div class="buff-pill">🐎 At Üstünde (+%48 Hız, +%12 ATK)</div>`);
+    buffs.push(`<div class="buff-pill">${translate("🐎 At Üstünde (+%48 Hız, +%12 ATK)")}</div>`);
   }
   if (lootSystem.autoLootEnabled) {
-    buffs.push(`<div class="buff-pill">🧲 Oto Topla Aktif</div>`);
+    buffs.push(`<div class="buff-pill">${translate("🧲 Oto Topla Aktif")}</div>`);
   }
   buffBar.innerHTML = buffs.join('');
 

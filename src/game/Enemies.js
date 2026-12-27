@@ -1,3 +1,4 @@
+import { translate } from '../i18n/index.js';
 import {
   DUNGEONS,
   MAP_BOUNDS,
@@ -73,7 +74,7 @@ class MetinStone {
     this.respawnTimer = this.tierSpec.respawnSeconds;
     this.mesh.visible = false;
     this.manager.vfx.spawnShockwave(this.x, this.z, this.tierSpec.emissiveColor, 3.8);
-    this.manager.onToast(`${this.name} kırıldı!`);
+    this.manager.onToast(`${this.name} ${translate("kırıldı!")}`);
     this.manager.lootSystem.dropFromMetin(this);
     if (this.manager.onKillCallback && !fromNetwork) {
       this.manager.onKillCallback('metin', this.tier, this.tierSpec.xp, this.dungeonId, this.uid);
@@ -484,7 +485,7 @@ export class EnemyManager {
 
   spawnMetinWave(metin) {
     this.vfx.spawnShockwave(metin.x, metin.z, metin.tierSpec.emissiveColor, 2.8);
-    this.vfx.spawnFloatingText(metin.x, 3.1, metin.z, 'Muhafızlar Çağrıldı!', 'stun-hit');
+    this.vfx.spawnFloatingText(metin.x, 3.1, metin.z, translate('Muhafızlar Çağrıldı!'), 'stun-hit');
 
     const kind = metin.tierSpec.spawnKind || 'skeleton';
     const spawned = [];
@@ -506,7 +507,7 @@ export class EnemyManager {
 
   spawnBossMinions(boss) {
     this.vfx.spawnShockwave(boss.x, boss.z, 0xff0055, 3.2);
-    this.vfx.spawnFloatingText(boss.x, 4.0, boss.z, 'Zindan Muhafızları Çağrıldı!', 'stun-hit');
+    this.vfx.spawnFloatingText(boss.x, 4.0, boss.z, translate('Zindan Muhafızları Çağrıldı!'), 'stun-hit');
     const spawned = [];
     const stamp = `${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
     for (let i = 0; i < 2; i++) {

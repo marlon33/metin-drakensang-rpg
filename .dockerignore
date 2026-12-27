@@ -1,0 +1,23 @@
+# Only the repository files required by the Dockerfile enter the build context.
+**
+!package.json
+!package-lock.json
+!index.html
+!vite.config.js
+!src/
+!src/**
+!public/
+!public/**
+!Dockerfile
+!docker-compose.yml
+!.dockerignore
+
+# Exclude typical accidental secrets or generated files within source/assets.
+**/.git
+**/.env
+**/.env.*
+**/.npmrc
+**/node_modules
+**/.local_data
+**/*.pem
+**/*.key

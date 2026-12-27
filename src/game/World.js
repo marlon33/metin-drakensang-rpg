@@ -1,3 +1,4 @@
+import { translate } from '../i18n/index.js';
 import * as THREE from 'three';
 import {
   ARMOR_SHOP_POS,
@@ -299,7 +300,7 @@ export class World {
     });
     this.scene.add(ent.root);
     this.dungeonPortal = {
-      name: 'Zindan Kapısı (Tıkla / E)',
+      name: translate('Zindan Kapısı (Tıkla / E)'),
       x: DUNGEON_PORTAL_POS.x,
       z: DUNGEON_PORTAL_POS.z,
       mesh: ent.root,
@@ -375,7 +376,7 @@ export class World {
       });
       this.scene.add(ex.root);
       this.dungeonExitPortals[d.id] = {
-        name: 'Açık Dünyaya Dön',
+        name: translate('Açık Dünyaya Dön'),
         x: d.exitPos.x,
         z: d.exitPos.z,
         mesh: ex.root,
@@ -395,7 +396,7 @@ export class World {
     this.scene.add(root);
 
     this.obstacles.push({ x: BLACKSMITH_POS.x, z: BLACKSMITH_POS.z, radius: 0.85 });
-    this.blacksmith = { name: 'Demirci', x: BLACKSMITH_POS.x, z: BLACKSMITH_POS.z, mesh: root };
+    this.blacksmith = { name: translate('Demirci'), x: BLACKSMITH_POS.x, z: BLACKSMITH_POS.z, mesh: root };
   }
 
   buildVendors() {
@@ -413,7 +414,7 @@ export class World {
     });
     this.scene.add(itemNpc.root);
     this.obstacles.push({ x: ITEM_SHOP_POS.x, z: ITEM_SHOP_POS.z, radius: 0.8 });
-    this.itemShop = { name: 'Item Satıcısı', x: ITEM_SHOP_POS.x, z: ITEM_SHOP_POS.z, mesh: itemNpc.root };
+    this.itemShop = { name: translate('Item Satıcısı'), x: ITEM_SHOP_POS.x, z: ITEM_SHOP_POS.z, mesh: itemNpc.root };
 
     const armorNpc = MeshFactory.createNpc({
       bodyColor: 0x45346e,
@@ -429,7 +430,7 @@ export class World {
     });
     this.scene.add(armorNpc.root);
     this.obstacles.push({ x: ARMOR_SHOP_POS.x, z: ARMOR_SHOP_POS.z, radius: 0.8 });
-    this.armorShop = { name: 'Zırh Satıcısı', x: ARMOR_SHOP_POS.x, z: ARMOR_SHOP_POS.z, mesh: armorNpc.root };
+    this.armorShop = { name: translate('Zırh Satıcısı'), x: ARMOR_SHOP_POS.x, z: ARMOR_SHOP_POS.z, mesh: armorNpc.root };
 
     // Town Zindan Bekcisi NPC
     const dgNpc = MeshFactory.createNpc({
@@ -446,7 +447,7 @@ export class World {
     });
     this.scene.add(dgNpc.root);
     this.obstacles.push({ x: DUNGEON_NPC_POS.x, z: DUNGEON_NPC_POS.z, radius: 0.8 });
-    this.dungeonNpc = { name: 'Zindan Bekçisi', x: DUNGEON_NPC_POS.x, z: DUNGEON_NPC_POS.z, mesh: dgNpc.root };
+    this.dungeonNpc = { name: translate('Zindan Bekçisi'), x: DUNGEON_NPC_POS.x, z: DUNGEON_NPC_POS.z, mesh: dgNpc.root };
   }
 
   update(time, dt = 0.016) {

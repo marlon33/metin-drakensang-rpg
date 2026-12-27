@@ -1,3 +1,4 @@
+import { translate } from '../i18n/index.js';
 import * as THREE from 'three';
 import {
   CLASSES,
@@ -225,8 +226,8 @@ export class Player {
       this.mp = this.getMaxMp();
       soundFX.playLevelUp();
       this.vfx.spawnLevelUp(this.x, this.z);
-      this.vfx.spawnFloatingText(this.x, 2.9, this.z, `LEVEL UP! Lv.${this.level}`, 'skill-hit');
-      this.onToast(`Tebrikler! Seviye ${this.level} oldun! (+32 HP, +5 ATK, +2 DEF)`);
+      this.vfx.spawnFloatingText(this.x, 2.9, this.z, `${translate("LEVEL UP! Lv.")}${this.level}`, 'skill-hit');
+      this.onToast(`${translate("Tebrikler! Seviye")} ${this.level} ${translate("oldun! (+32 HP, +5 ATK, +2 DEF)")}`);
       if (this.onLevelUp) this.onLevelUp(this.level);
     }
     if (leveled) this.inventory.notify();
@@ -236,7 +237,7 @@ export class Player {
     const dg = DUNGEONS[dungeonId];
     if (!dg) return false;
     if (this.level < dg.reqLevel) {
-      this.onToast(`${dg.name} için Seviye ${dg.reqLevel} gerekir! (Sen: Lv.${this.level})`);
+      this.onToast(translate("{name} için Seviye {required} gerekir! (Sen: Lv.{level})", { name: dg.name, required: dg.reqLevel, level: this.level }));
       return false;
     }
     this.currentDungeonId = dg.id;
@@ -245,7 +246,7 @@ export class Player {
     this.moveDest = null;
     this.targetEnemy = null;
     this.vfx.spawnShockwave(this.x, this.z, dg.accentColor, 3.0);
-    this.onToast(`${dg.name} zindanına girdin! Koridoru takip edip ${dg.bossName}’a ulaş!`);
+    this.onToast(translate("{name} zindanına girdin! Koridoru takip edip {boss}’a ulaş!", { name: dg.name, boss: dg.bossName }));
     return true;
   }
 
@@ -256,7 +257,7 @@ export class Player {
     this.moveDest = null;
     this.targetEnemy = null;
     this.vfx.spawnShockwave(this.x, this.z, 0x3bc9db, 2.6);
-    this.onToast('Güvenli Şehir’e döndün.');
+    this.onToast(translate('Güvenli Şehir’e döndün.'));
   }
 
   townTeleport() {
@@ -269,7 +270,7 @@ export class Player {
     this.dashState = null;
     soundFX.playAura();
     this.vfx.spawnShockwave(this.x, this.z, 0x4ba3ff, 2.8);
-    this.onToast('🏰 Town Atıldı! Güvenli Şehir’e ışınlandın.');
+    this.onToast(translate('🏰 Town Atıldı! Güvenli Şehir’e ışınlandın.'));
   }
 
   toggleMount() {
@@ -283,10 +284,10 @@ export class Player {
       this.x,
       this.mounted ? 2.8 : 2.1,
       this.z,
-      this.mounted ? 'At Çağrıldı!' : 'Attan İnildi',
+      this.mounted ? translate('At Çağrıldı!') : translate('Attan İnildi'),
       'info-text'
     );
-    this.onToast(this.mounted ? 'Ata bindin! (+%48 Hız, At Üstü Savaş Aktif)' : 'Attan indin.');
+    this.onToast(this.mounted ? translate('Ata bindin! (+%48 Hız, At Üstü Savaş Aktif)') : translate('Attan indin.'));
   }
 
   heal(hpAmount, mpAmount) {
@@ -295,7 +296,7 @@ export class Player {
     const maxMp = this.getMaxMp();
     if (hpAmount > 0) {
       this.hp = Math.min(maxHp, this.hp + hpAmount);
-      this.vfx.spawnFloatingText(this.x, 2.1, this.z, `+${hpAmount} CAN`, 'info-text');
+      this.vfx.spawnFloatingText(this.x, 2.1, this.z, `+${hpAmount} ${translate("CAN")}`, 'info-text');
     }
     if (mpAmount > 0) {
       this.mp = Math.min(maxMp, this.mp + mpAmount);
@@ -311,7 +312,7 @@ export class Player {
     this.mp = Math.round(this.getMaxMp() * 0.65);
     this.invulnTimer = 2.5;
     this.vfx.spawnShockwave(this.x, this.z, 0x55ff99, 2.5);
-    this.onToast('Yerinde dirildin! (2.5 sn koruma)');
+    this.onToast(translate('Yerinde dirildin! (2.5 sn koruma)'));
   }
 
   reviveInTown() {
@@ -326,7 +327,7 @@ export class Player {
     this.targetEnemy = null;
     this.dashState = null;
     this.vfx.spawnShockwave(this.x, this.z, 0x4ba3ff, 2.8);
-    this.onToast('Güvenli Şehir’de yeniden doğdun!');
+    this.onToast(translate('Güvenli Şehir’de yeniden doğdun!'));
   }
 
   setMoveDestination(x, z, showMarker = true) {
@@ -384,7 +385,7 @@ export class Player {
     if (this.stealthTimer > 0) {
       this.stealthTimer = 0;
       this.vfx.spawnStealthSmoke(this.x, this.z);
-      this.vfx.spawnFloatingText(this.x, 2.5, this.z, 'Suikast Sürprizi! (+%55)', 'skill-hit');
+      this.vfx.spawnFloatingText(this.x, 2.5, this.z, translate('Suikast Sürprizi! (+%55)'), 'skill-hit');
       this.emitActionVfx('stealth_smoke', { x: this.x, z: this.z });
       return 1.55;
     }
@@ -420,7 +421,7 @@ export class Player {
 
     // Cannot cast Hava Kilici while mounted!
     if (skillId === 'aura' && this.mounted) {
-      this.onToast('At üstündeyken Hava Kılıcı basamazsın! Önce attan in (H).');
+      this.onToast(translate('At üstündeyken Hava Kılıcı basamazsın! Önce attan in (H).'));
       return;
     }
 
@@ -429,12 +430,12 @@ export class Player {
 
     if (this.cooldowns[skillId] > 0) {
       if (skillId !== 'chain_lightning') {
-        this.onToast(`${spec.name} bekleme süresinde (${this.cooldowns[skillId].toFixed(1)}s)`);
+        this.onToast(`${spec.name} ${translate("bekleme süresinde (")}${this.cooldowns[skillId].toFixed(1)}s)`);
       }
       return;
     }
     if (this.mp < spec.mpCost) {
-      this.onToast(`Yetersiz Mana! (${spec.mpCost} MP gerekir)`);
+      this.onToast(`${translate("Yetersiz Mana! (")}${spec.mpCost} ${translate("MP gerekir)")}`);
       return;
     }
 
@@ -446,7 +447,7 @@ export class Player {
       this.auraTimer = spec.duration;
       soundFX.playAura();
       this.vfx.spawnShockwave(this.x, this.z, 0x00f0ff, 2.4);
-      this.vfx.spawnFloatingText(this.x, 2.3, this.z, 'Hava Kılıcı (60s)!', 'aura-hit');
+      this.vfx.spawnFloatingText(this.x, 2.3, this.z, translate('Hava Kılıcı (60s)!'), 'aura-hit');
       this.emitActionVfx('shockwave', { x: this.x, z: this.z, color: 0x00f0ff, scale: 2.4 });
       return;
     }
@@ -468,7 +469,7 @@ export class Player {
       soundFX.playEarthshatter();
       this.swingAnimTimer = 0.28;
       this.vfx.spawnEarthshatter(this.x, this.z, spec.radius);
-      this.vfx.spawnFloatingText(this.x, 2.5, this.z, 'Yer Sarsıntısı!', 'stun-hit');
+      this.vfx.spawnFloatingText(this.x, 2.5, this.z, translate('Yer Sarsıntısı!'), 'stun-hit');
       this.emitActionVfx('earthshatter', { x: this.x, z: this.z, radius: spec.radius });
       const dmg = Math.round(this.getAttackPower() * spec.damageMultiplier);
       const hits = enemies.getAliveInRadius(this.x, this.z, spec.radius, this.currentDungeonId);
@@ -482,7 +483,7 @@ export class Player {
       soundFX.playDragonRoar();
       this.swingAnimTimer = 0.28;
       this.vfx.spawnDragonRoar(this.x, this.z, spec.radius);
-      this.vfx.spawnFloatingText(this.x, 2.5, this.z, 'Ejderha Kükremesi!', 'skill-hit');
+      this.vfx.spawnFloatingText(this.x, 2.5, this.z, translate('Ejderha Kükremesi!'), 'skill-hit');
       this.emitActionVfx('dragonroar', { x: this.x, z: this.z, radius: spec.radius });
       const dmg = Math.round(this.getAttackPower() * spec.damageMultiplier);
       const hits = enemies.getAliveInRadius(this.x, this.z, spec.radius, this.currentDungeonId);
@@ -494,7 +495,7 @@ export class Player {
 
     if (skillId === 'dash' || skillId === 'warrior_hook') {
       if (skillId === 'warrior_hook' && this.classId !== 'warrior') {
-        this.onToast('Kanca Atışı sadece Savaşçı sınıfına özeldir!');
+        this.onToast(translate('Kanca Atışı sadece Savaşçı sınıfına özeldir!'));
         return;
       }
       const target =
@@ -559,7 +560,7 @@ export class Player {
 
       soundFX.playDash();
       this.vfx.spawnStealthSmoke(this.x, this.z);
-      this.vfx.spawnFloatingText(this.x, 2.35, this.z, '🤸 Sıyrıldı!', 'aura-hit');
+      this.vfx.spawnFloatingText(this.x, 2.35, this.z, translate('🤸 Sıyrıldı!'), 'aura-hit');
       this.emitActionVfx('stealth_smoke', { x: this.x, z: this.z });
       this.dashState = {
         kind: 'ninja_evade',
@@ -577,7 +578,7 @@ export class Player {
       this.stealthTimer = spec.duration;
       soundFX.playAura();
       this.vfx.spawnStealthSmoke(this.x, this.z);
-      this.vfx.spawnFloatingText(this.x, 2.4, this.z, `Kamuflaj (${spec.duration}s)`, 'aura-hit');
+      this.vfx.spawnFloatingText(this.x, 2.4, this.z, `${translate("Kamuflaj (")}${spec.duration}s)`, 'aura-hit');
       this.emitActionVfx('stealth_smoke', { x: this.x, z: this.z });
       return;
     }
@@ -587,7 +588,7 @@ export class Player {
       this.shadowStepRegenTick = 0.25;
       soundFX.playAura();
       this.vfx.spawnShockwave(this.x, this.z, 0x22c55e, 2.4);
-      this.vfx.spawnFloatingText(this.x, 2.4, this.z, `Hafif Adım (+Hız & Can Yenileme ${spec.duration}s)!`, 'aura-hit');
+      this.vfx.spawnFloatingText(this.x, 2.4, this.z, `${translate("Hafif Adım (+Hız & Can Yenileme")} ${spec.duration}s)!`, 'aura-hit');
       this.emitActionVfx('shockwave', { x: this.x, z: this.z, color: 0x22c55e, scale: 2.4 });
       return;
     }
@@ -635,7 +636,7 @@ export class Player {
         );
         if (poisoned && e.alive && e.type !== 'metin') {
           e.applyPoison(spec.poisonDuration, tickDmg);
-          this.vfx.spawnFloatingText(e.x, 2.75, e.z, `☠️ ZEHİRLENDİ (${spec.poisonDuration}s)!`, 'poison-hit');
+          this.vfx.spawnFloatingText(e.x, 2.75, e.z, `${translate("☠️ ZEHİRLENDİ (")}${spec.poisonDuration}s)!`, 'poison-hit');
         }
       }
       return;
@@ -687,7 +688,7 @@ export class Player {
       this.arcaneShieldTimer = spec.duration;
       soundFX.playAura();
       this.vfx.spawnShockwave(this.x, this.z, 0x38bdf8, 2.8);
-      this.vfx.spawnFloatingText(this.x, 2.4, this.z, `Büyü Kalkanı (${spec.duration}s)!`, 'aura-hit');
+      this.vfx.spawnFloatingText(this.x, 2.4, this.z, `${translate("Büyü Kalkanı (")}${spec.duration}s)!`, 'aura-hit');
       this.emitActionVfx('shockwave', { x: this.x, z: this.z, color: 0x38bdf8, scale: 2.8 });
       return;
     }
@@ -736,7 +737,7 @@ export class Player {
         tx,
         3.0,
         tz,
-        isFrost ? '❄️ BUZ NOVASI!' : '☄️ SÜPER NOVA!',
+        isFrost ? translate('❄️ BUZ NOVASI!') : translate('☄️ SÜPER NOVA!'),
         isFrost ? 'aura-hit' : 'skill-hit'
       );
       this.emitActionVfx('nova', { x: tx, z: tz, radius: spec.radius, kind: isFrost ? 'frost' : 'flame' });
@@ -782,7 +783,7 @@ export class Player {
       this.moveDest = null;
       this.vfx.spawnShockwave(this.x, this.z, 0x7dd3fc, 2.4);
       this.emitActionVfx('shockwave', { x: this.x, z: this.z, color: 0x7dd3fc, scale: 2.4 });
-      this.vfx.spawnFloatingText(this.x, 2.3, this.z, '✨ Işınlandı!', 'aura-hit');
+      this.vfx.spawnFloatingText(this.x, 2.3, this.z, translate('✨ Işınlandı!'), 'aura-hit');
       return;
     }
 
@@ -928,7 +929,7 @@ export class Player {
     if (gap > 4) {
       const reduction = Math.min(0.88, (gap - 4) * 0.065);
       finalDmg = Math.max(1, Math.round(rawAmount * (1 - reduction)));
-      if (reduction >= 0.45) suffix = ' (Düşük Lv!)';
+      if (reduction >= 0.45) suffix = ' ' + translate('(Düşük Lv!)');
     }
 
     soundFX.playHit();
@@ -1417,7 +1418,7 @@ export class Player {
             this.applyDamageToEnemy(hit, dmg, 'stun-hit', 0.4, { stun: SKILLS.warrior_hook.stunDuration });
             if (hit.type !== 'metin') {
               hit.stun(SKILLS.warrior_hook.stunDuration);
-              this.vfx.spawnFloatingText(hit.x, 2.65, hit.z, '🧊 DONDU (2s)!', 'stun-hit');
+              this.vfx.spawnFloatingText(hit.x, 2.65, hit.z, translate('🧊 DONDU (2s)!'), 'stun-hit');
             }
             this.vfx.spawnShockwave(hit.x, hit.z, 0x38bdf8, 2.2);
           }
@@ -1426,7 +1427,7 @@ export class Player {
           this.applyDamageToEnemy(hit, dmg, 'stun-hit', 1.1, { stun: SKILLS.dash.stunDuration });
           if (hit.type !== 'metin') {
             hit.stun(SKILLS.dash.stunDuration);
-            this.vfx.spawnFloatingText(hit.x, 2.55, hit.z, 'SERSEMLEDİ!', 'stun-hit');
+            this.vfx.spawnFloatingText(hit.x, 2.55, hit.z, translate('SERSEMLEDİ!'), 'stun-hit');
           }
           this.vfx.spawnShockwave(hit.x, hit.z, 0xffaa2b, 1.9);
         }

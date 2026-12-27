@@ -1,3 +1,4 @@
+import { translate } from '../i18n/index.js';
 import { CLASS_QUICKBARS, CLASSES } from './constants.js';
 import { SaveSystem } from './SaveSystem.js';
 
@@ -89,15 +90,15 @@ export const AccountService = {
   async register(username, password) {
     const cleanUser = String(username || '').trim();
     if (cleanUser.length < 2) {
-      return { ok: false, reason: 'Kullanıcı adı en az 2 karakter olmalı.' };
+      return { ok: false, reason: translate('Kullanıcı adı en az 2 karakter olmalı.') };
     }
     if (!password || String(password).length < 2) {
-      return { ok: false, reason: 'Şifre en az 2 karakter olmalı.' };
+      return { ok: false, reason: translate('Şifre en az 2 karakter olmalı.') };
     }
     const store = await this.syncFromServer();
     const key = cleanUser.toLowerCase();
     if (store.accounts[key]) {
-      return { ok: false, reason: 'Bu kullanıcı adı zaten kayıtlı.' };
+      return { ok: false, reason: translate('Bu kullanıcı adı zaten kayıtlı.') };
     }
     const account = {
       accountId: makeId('acc'),
@@ -116,9 +117,9 @@ export const AccountService = {
     const cleanUser = String(username || '').trim();
     const store = await this.syncFromServer();
     const acc = store.accounts[cleanUser.toLowerCase()];
-    if (!acc) return { ok: false, reason: 'Hesap bulunamadı.' };
+    if (!acc) return { ok: false, reason: translate('Hesap bulunamadı.') };
     if (acc.passwordHash !== hashPassword(password)) {
-      return { ok: false, reason: 'Şifre hatalı!' };
+      return { ok: false, reason: translate('Şifre hatalı!') };
     }
     this.setSession(acc.username, null);
     return { ok: true, account: acc };
@@ -127,7 +128,7 @@ export const AccountService = {
   async quickEnterAccount(username) {
     const store = await this.syncFromServer();
     const acc = store.accounts[String(username || '').toLowerCase()];
-    if (!acc) return { ok: false, reason: 'Hesap bulunamadı.' };
+    if (!acc) return { ok: false, reason: translate('Hesap bulunamadı.') };
     this.setSession(acc.username, null);
     return { ok: true, account: acc };
   },
@@ -135,19 +136,19 @@ export const AccountService = {
   async createCharacter(username, charName, classId) {
     const cleanName = String(charName || '').trim().slice(0, 18);
     if (cleanName.length < 2) {
-      return { ok: false, reason: 'Karakter adı en az 2 karakter olmalı.' };
+      return { ok: false, reason: translate('Karakter adı en az 2 karakter olmalı.') };
     }
     if (!CLASSES[classId]) {
-      return { ok: false, reason: 'Geçersiz sınıf seçimi.' };
+      return { ok: false, reason: translate('Geçersiz sınıf seçimi.') };
     }
     const store = await this.syncFromServer();
     const acc = store.accounts[username.toLowerCase()];
-    if (!acc) return { ok: false, reason: 'Hesap bulunamadı.' };
+    if (!acc) return { ok: false, reason: translate('Hesap bulunamadı.') };
     if (acc.characters.length >= 6) {
-      return { ok: false, reason: 'Bir hesapta en fazla 6 karakter açılabilir.' };
+      return { ok: false, reason: translate('Bir hesapta en fazla 6 karakter açılabilir.') };
     }
     if (acc.characters.some((c) => c.name.toLowerCase() === cleanName.toLowerCase())) {
-      return { ok: false, reason: 'Bu isimde karakterin zaten var.' };
+      return { ok: false, reason: translate('Bu isimde karakterin zaten var.') };
     }
 
     const character = {

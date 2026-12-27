@@ -1,3 +1,4 @@
+import { translate } from '../i18n/index.js';
 import { QUEST_DEFINITIONS } from './constants.js';
 
 export class QuestSystem {
@@ -48,7 +49,7 @@ export class QuestSystem {
         changed = true;
         if (q.progress >= q.required) {
           q.completed = true;
-          this.onToast(`Görev Tamamlandı: ${q.title}! Ödülünü alabilirsin.`);
+          this.onToast(`${translate("Görev Tamamlandı:")} ${q.title}${translate("! Ödülünü alabilirsin.")}`);
         }
       }
     }
@@ -63,7 +64,7 @@ export class QuestSystem {
     if (q.rewards.scrolls) inventory.addItem('upgrade_scroll', 0, q.rewards.scrolls);
     if (q.rewards.essence) inventory.addItem('dark_essence', 0, q.rewards.essence);
     if (q.rewards.xp && player) player.gainXp(q.rewards.xp);
-    this.onToast(`Ödül Alındı: ${q.title} (+${q.rewards.gold} Altın, +${q.rewards.xp || 0} XP)`);
+    this.onToast(`${translate("Ödül Alındı:")} ${q.title} (+${q.rewards.gold} ${translate("Altın, +")}${q.rewards.xp || 0} XP)`);
     if (this.onChange) this.onChange();
     return true;
   }

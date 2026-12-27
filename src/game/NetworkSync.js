@@ -1,3 +1,4 @@
+import { translate } from '../i18n/index.js';
 import * as THREE from 'three';
 import { CLASSES, ITEM_TEMPLATES } from './constants.js';
 import { MeshFactory } from './MeshFactory.js';
@@ -201,7 +202,7 @@ export class NetworkSync {
     }
 
     if (msg.type === 'social_error') {
-      this.onToast(msg.message || 'İşlem başarısız.');
+      this.onToast(msg.message || translate('İşlem başarısız.'));
       return;
     }
 
@@ -488,7 +489,7 @@ export class NetworkSync {
         entry.data = st;
         entry.mesh.position.set(st.x, 0, st.z);
       }
-      entry.labelEl.textContent = `🏪 ${st.title} (${st.ownerName} · ${st.items.length} eşya)`;
+      entry.labelEl.textContent = `🏪 ${st.title} (${st.ownerName} · ${st.items.length} ${translate("eşya)")}`;
     }
   }
 
